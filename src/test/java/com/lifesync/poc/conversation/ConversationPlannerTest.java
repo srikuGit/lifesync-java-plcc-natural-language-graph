@@ -50,6 +50,34 @@ class ConversationPlannerTest {
         assertNull(goalPlan.sort());
         verify(model,times(2)).call(any(Prompt.class));
     }
+    @Test void homeLoanQuestionsAreScopedToHomePurchaseConsultants() throws Exception {
+        var models=org.mockito.Mockito.<ObjectProvider<ChatModel>>mock();
+        var model=mock(ChatModel.class);
+        when(models.getIfAvailable()).thenReturn(model);
+        var planner=new ConversationPlanner(models,mapper,true);
+        var homeGoals=new CustomerSubgraph("C1","Person",List.of(
+            new CustomerSubgraph.Goal("G1","Furniture","PLCC","PLCC",List.of(),"GOAL_ONLY",List.of()),
+            new CustomerSubgraph.Goal("G2","Buy a home","HOME_PURCHASE","Home lending",List.of(),"GOAL_ONLY",List.of()),
+            new CustomerSubgraph.Goal("G3","Refinance a home","HOME_REFINANCE","Home lending",List.of(),"GOAL_ONLY",List.of())));
+        when(model.call(any(Prompt.class))).thenAnswer(call -> {
+            var prompt=call.getArgument(0,Prompt.class).getContents();
+            assertTrue(prompt.contains("Questions about home loans"));
+            return new ChatResponse(List.of(new Generation(new AssistantMessage("""
+                {"action":"CONSULTANTS","goalIds":[],"reusePrevious":false,"maxDistanceMiles":null,
+                 "minDiscountPercent":null,"sort":null,"offersOnly":null,"limit":null,"explanation":""}
+                """))));
+        });
+        var state=new ConversationState(new CustomerProfile("C1","Alex","Walker","Seattle","WA","ACTIVE"));
+
+        var homeLoan=planner.plan(state,homeGoals,"What home loan options are nearby?");
+        var homePurchase=planner.plan(state,homeGoals,"I am looking to buy a house.");
+
+        assertEquals("CONSULTANTS",homeLoan.action());
+        assertEquals(List.of("G2"),homeLoan.goalIds());
+        assertEquals("CONSULTANTS",homePurchase.action());
+        assertEquals(List.of("G2"),homePurchase.goalIds());
+        verify(model,times(2)).call(any(Prompt.class));
+    }
     @Test void unsupportedActionsCannotWriteOrRunCypher() throws Exception {
         var json=mapper.readTree("""
             {"action":"SEND_EMAIL","goalIds":[],"reusePrevious":false,"sort":"DISTANCE","offersOnly":false,"limit":5,"explanation":""}

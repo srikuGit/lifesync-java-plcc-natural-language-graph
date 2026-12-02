@@ -21,10 +21,12 @@ class JsonDataParserTest {
         List<Goal> goals = parser.readGoals(mapper.readTree(new File("data/input/goals.json")));
         List<Merchant> merchants = parser.readMerchants(mapper.readTree(new File("data/input/merchants.json")));
         assertEquals(50, customers.size());
-        assertEquals(150, goals.size());
+        assertEquals(195, goals.size());
         assertEquals(52, merchants.size());
         Set<String> ecns = customers.stream().map(Customer::ecn).collect(Collectors.toSet());
         assertTrue(goals.stream().allMatch(g -> ecns.contains(g.ecn())));
+        assertEquals(45, goals.stream().filter(g -> g.goalType().equals("HOME_PURCHASE")).count());
+        assertEquals(10, goals.stream().filter(g -> g.rawCategory().equals("HOME_PURCHASE")).count());
         assertTrue(goals.stream().anyMatch(g -> g.rawCategory().equals("VEHICLES")));
         assertTrue(goals.stream().anyMatch(g -> g.rawCategory().equals("APPLIANCES")));
         assertNull(customers.get(0).latitude()); // Resolved by LocationService after ingestion.

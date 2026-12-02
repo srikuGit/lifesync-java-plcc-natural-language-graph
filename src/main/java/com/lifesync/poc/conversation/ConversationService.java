@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.concurrent.*;
 
-/** Bounded Java dispatcher: at most one goal-list and one merchant MCP tool call per turn. */
+/** Bounded Java dispatcher: at most one goal-list and one search MCP tool call per turn. */
 @Service
 public class ConversationService {
     private final GraphMcpClient tools;
@@ -25,7 +25,7 @@ public class ConversationService {
     public void refreshProfile(ConversationState state){state.updateProfile(tools.customerProfile(state.profile().customerId()));}
     public ConversationState.Reply turn(ConversationState state,String question){return turn(state,question,null);}
     public ConversationState.Reply turn(ConversationState state,String question,String action){
-        if(action!=null&&!Set.of("GOALS","MERCHANTS","OFFERS").contains(action))throw new IllegalArgumentException("Unknown assistant action.");
+        if(action!=null&&!Set.of("GOALS","MERCHANTS","OFFERS","CONSULTANTS").contains(action))throw new IllegalArgumentException("Unknown assistant action.");
         if(question==null||question.isBlank()||question.length()>500)throw new IllegalArgumentException("Enter a question of up to 500 characters.");
         if(!state.busy.compareAndSet(false,true))throw new IllegalStateException("Another reply is being prepared. Please wait.");
         int toolCalls=0;
@@ -37,10 +37,12 @@ public class ConversationService {
             refreshProfile(state);toolCalls++;
             // Example buttons carry an explicit action, so shopping requests cannot be misclassified as lending.
             var plan=action==null?planner.plan(state,state.goals,question):new ConversationPlanner.Plan(action,
-                state.goals.goals().stream().filter(g->action.equals("GOALS")||"PLCC".equals(g.productId()))
+                state.goals.goals().stream().filter(g->action.equals("GOALS")
+                    ||action.equals("CONSULTANTS")&&"HOME_PURCHASE".equals(g.productId())
+                    ||!action.equals("CONSULTANTS")&&"PLCC".equals(g.productId()))
                     .map(CustomerSubgraph.Goal::goalId).toList(),false,null,null,"DISTANCE",action.equals("OFFERS"),null,"");
             if(plan.action().equals("HELP"))return save(state,question,new ConversationState.Reply(
-                "I can list goals, find nearby PLCC shops, and compare shopping discounts. Try one of the suggested questions.","ASSISTANT_HELP",null,false,false,toolCalls));
+                "I can list goals, find nearby PLCC shops, compare shopping discounts, or locate home-loan consultants for home-purchase goals. Try “View Goals”, “Show shops near me”, or “Find home-loan consultants”.","ASSISTANT_HELP",null,false,false,toolCalls));
             if(plan.action().equals("EXPLAIN")) {
                 if(state.lastResult==null)return save(state,question,new ConversationState.Reply("Ask for shops or discounts first, then I can explain the displayed matches.","GRAPH",null,false,false,toolCalls));
                 if(restricted(state.lastResult))return save(state,question,new ConversationState.Reply("PLCC merchant details are not displayed for this account.","ACCOUNT_RESTRICTED",state.lastResult,true,true,toolCalls));
@@ -55,7 +57,8 @@ public class ConversationService {
             var selected=new ArrayList<>(plan.goalIds());
             if(reusePrevious&&state.previous!=null&&selected.isEmpty()) {
                 selected.addAll(state.previous.goalIds());
-                if(!plan.action().equals("GOALS")) selected.removeIf(id->state.goals.goals().stream().anyMatch(g->g.goalId().equals(id)&&!"PLCC".equals(g.productId())));
+                if(!plan.action().equals("GOALS")) selected.removeIf(id->state.goals.goals().stream().anyMatch(g->
+                    g.goalId().equals(id)&&!(plan.action().equals("CONSULTANTS")?"HOME_PURCHASE":"PLCC").equals(g.productId())));
             }
             Set<String> valid=new HashSet<>();state.goals.goals().forEach(g->valid.add(g.goalId()));
             if(!valid.containsAll(selected))throw new IllegalArgumentException("INVALID_PLAN");
@@ -63,10 +66,53 @@ public class ConversationService {
                 var selectedIds=Set.copyOf(selected);
                 var goals=state.goals.goals().stream().filter(g->selectedIds.contains(g.goalId()))
                     .map(g->new CustomerSubgraph.Goal(g.goalId(),g.description(),g.productId(),g.productName(),g.categories(),g.status(),List.of())).toList();
+                var homeGoalIds=goals.stream().filter(g->"HOME_PURCHASE".equals(g.productId()))
+                    .map(CustomerSubgraph.Goal::goalId).toList();
+                if(!homeGoalIds.isEmpty()) {
+                    var referrals=tools.homeLoanConsultants(state.profile().customerId(),homeGoalIds,5);toolCalls++;
+                    if(toolCalls>3)throw new IllegalStateException("Tool budget exceeded");
+                    Map<String,CustomerSubgraph.Goal> byId=new HashMap<>();
+                    for(var goal:referrals.goals()) {
+                        if(!"HOME_PURCHASE".equals(goal.productId())||!homeGoalIds.contains(goal.goalId()))
+                            throw new IllegalStateException("MCP scope mismatch");
+                        byId.put(goal.goalId(),goal);
+                    }
+                    goals=goals.stream().map(goal->{
+                        var referral=byId.get(goal.goalId());
+                        return referral==null?goal:new CustomerSubgraph.Goal(goal.goalId(),goal.description(),
+                            goal.productId(),goal.productName(),goal.categories(),referral.status(),
+                            List.of(),referral.consultants());
+                    }).toList();
+                }
                 var graph=new CustomerSubgraph(state.profile().customerId(),state.profile().displayName(),goals);
                 state.previous=plan;state.lastResult=null;
                 return save(state,question,new ConversationState.Reply(goals.isEmpty()?"No goals matched that request.":
-                    "Here are the matching goals. Ask about nearby shops or discounts when you want PLCC merchant and offer details. Other product goals are shown without provider details.","MCP_GOALS",graph,false,false,toolCalls));
+                    "Here are the matching goals. Home-purchase goals include nearby consultant referrals; ask about shops or discounts for PLCC shopping goals.","MCP_GOALS",graph,false,false,toolCalls));
+            }
+            if(plan.action().equals("CONSULTANTS")) {
+                List<String> homeGoals=state.goals.goals().stream().filter(g->"HOME_PURCHASE".equals(g.productId()))
+                    .map(CustomerSubgraph.Goal::goalId).toList();
+                if(selected.isEmpty())selected.addAll(homeGoals);
+                if(selected.stream().anyMatch(id->state.goals.goals().stream().noneMatch(g->
+                        g.goalId().equals(id)&&"HOME_PURCHASE".equals(g.productId()))))
+                    return save(state,question,new ConversationState.Reply(
+                        "Home-loan consultant referrals are available only for your home-purchase goals.","PRODUCT_POLICY",null,false,false,toolCalls));
+                if(selected.isEmpty())return save(state,question,new ConversationState.Reply(
+                    "There are no home-purchase goals to match with a home-loan consultant.","PRODUCT_POLICY",null,false,false,toolCalls));
+                var found=tools.homeLoanConsultants(state.profile().customerId(),List.copyOf(selected),5);toolCalls++;
+                if(toolCalls>3)throw new IllegalStateException("Tool budget exceeded");
+                if(found.goals().stream().anyMatch(g->!"HOME_PURCHASE".equals(g.productId())||!selected.contains(g.goalId())))
+                    throw new IllegalStateException("MCP scope mismatch");
+                int count=found.goals().stream().mapToInt(g->g.consultants().size()).sum();
+                state.lastResult=found;
+                state.previous=new ConversationPlanner.Plan("CONSULTANTS",List.copyOf(selected),false,
+                    null,null,"DISTANCE",null,5,"");
+                boolean noLocation=found.goals().stream().anyMatch(g->"NO_CUSTOMER_LOCATION".equals(g.status()));
+                String message=noLocation?"Your address has not been located yet. Nearby consultant results need a successful address lookup.":
+                    count==0?"No located home-loan consultants were found for your home-purchase goals.":
+                    "Here are the nearest home-loan consultants for your home-purchase goals. Compare their locations and banks; this is not a loan offer or recommendation.";
+                return save(state,question,new ConversationState.Reply(message,"MCP_HOME_LOAN_CONSULTANTS",
+                    found,true,false,toolCalls));
             }
             var selectedIds=Set.copyOf(selected);
             var plcc=state.goals.goals().stream().filter(g->"PLCC".equals(g.productId()))

@@ -63,9 +63,36 @@ class ManualCampaignServiceTest {
         when(repository.isActive("C001")).thenReturn(false);
         assertThrows(IllegalStateException.class,()->service.preview("R1","C001"));verifyNoInteractions(mcp,composer);
         when(repository.isActive("C001")).thenReturn(true);when(mcp.customerGraph("C001","PLCC")).thenReturn(graph());
+        when(mcp.customerGoals("C001")).thenReturn(new CustomerSubgraph("C001","Private Customer",List.of()));
         var page=service.preview("R1","C001");
         assertEquals("Saved introduction",page.preview().introduction());assertEquals(offer,page.graph().goals().getFirst().providers().getFirst().offers().getFirst());
+        assertFalse(page.hasHomePurchaseGoal());verify(mcp,never()).homeLoanConsultants(anyString(),anyList(),anyInt());
         verifyNoInteractions(composer);
+    }
+    @Test void emailPreviewShowsNearestConsultantOnlyForCustomersWithHomePurchaseGoal() {
+        var run=new Run("R1","COMPLETED","now","now",1,1,0,0);
+        var saved=new Preview("R1:C001","R1","C001","READY","Subject","Saved introduction",
+            "FACTUAL_TEMPLATE",List.of("G1"),"now","");
+        var homeGoal=new CustomerSubgraph.Goal("G-HOME","Buy a home","HOME_PURCHASE",
+            "Home purchase",List.of("HOME_PURCHASE"),"GOAL_ONLY",List.of());
+        var farther=new CustomerSubgraph.Consultant("H2","Farther consultant","Bank B",
+            "200 Main St","Seattle","WA","98104",2.4);
+        var nearest=new CustomerSubgraph.Consultant("H1","Nearest consultant","Bank A",
+            "100 Main St","Seattle","WA","98104",0.8);
+        when(repository.run("R1")).thenReturn(Optional.of(run));
+        when(repository.preview("R1","C001")).thenReturn(Optional.of(saved));
+        when(repository.isActive("C001")).thenReturn(true);
+        when(mcp.customerGraph("C001","PLCC")).thenReturn(graph());
+        when(mcp.customerGoals("C001")).thenReturn(new CustomerSubgraph("C001","Private Customer",List.of(homeGoal)));
+        when(mcp.homeLoanConsultants("C001",List.of("G-HOME"),1)).thenReturn(new CustomerSubgraph("C001",
+            "Private Customer",List.of(new CustomerSubgraph.Goal("G-HOME","Buy a home","HOME_PURCHASE",
+                "Home purchase",List.of("HOME_PURCHASE"),"MATCHED",List.of(),List.of(farther,nearest)))));
+
+        var page=service.preview("R1","C001");
+
+        assertTrue(page.hasHomePurchaseGoal());
+        assertEquals(nearest,page.nearestHomeLoanConsultant());
+        verify(mcp).homeLoanConsultants("C001",List.of("G-HOME"),1);
     }
     @Test void manualStartReturnsWhileWorkerRunsAndRejectsConcurrentRun() throws Exception {
         when(repository.activeAudience(1)).thenReturn(List.of("C001"));

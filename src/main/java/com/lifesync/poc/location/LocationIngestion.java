@@ -40,6 +40,13 @@ public class LocationIngestion implements ApplicationRunner {
                 m.path("businessCity").asText(),m.path("businessState").asText()+" "+m.path("businessZipCode").asText()));
             merchantEcns.put(m.path("merchantId").asText(),m.path("ecn").asText());
         }
+        var consultantAddresses=new LinkedHashMap<String,String>();
+        for(var consultant:mapper.readTree(input.resolve("homeLoanConsultant.json").toFile())) {
+            var address=consultant.path("address");
+            consultantAddresses.put(consultant.path("id").asText(),String.join(", ",
+                address.path("address_line_1").asText(),address.path("city").asText(),
+                address.path("stateCode").asText()+" "+address.path("postalCode").asText()));
+        }
         var fixtures=mapper.readTree(input.resolve("products-demo.json").toFile());
         for (var c:fixtures.path("customers")) customers.put(c.path("customerId").asText(),c.path("address").asText());
         for (var m:fixtures.path("merchants")) {
@@ -48,6 +55,7 @@ public class LocationIngestion implements ApplicationRunner {
         }
         update("Customer","customerId",customers);
         update("Store","storeId",stores);
+        update("HomeLoanConsultant","consultantId",consultantAddresses);
         try (var s=driver.session()) {
             merchantEcns.forEach((id,ecn)->s.run("MATCH (m:Merchant {merchantId:$id}) SET m.ecn=$ecn",Map.of("id",id,"ecn",ecn)).consume());
             // Source ECNs are set by goal ingestion. Never overwrite them from possibly stale owner edges.

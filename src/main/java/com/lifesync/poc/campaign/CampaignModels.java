@@ -10,5 +10,11 @@ public final class CampaignModels {
     public record Preview(String previewId,String runId,String customerId,String status,
                           String subject,String introduction,String source,List<String> goalIds,
                           String generatedAt,String reason) {}
-    public record PreviewPage(Run run,Preview preview,CustomerSubgraph graph) {}
+    public record PreviewPage(Run run,Preview preview,CustomerSubgraph graph,
+                              boolean hasHomePurchaseGoal,
+                              CustomerSubgraph.Consultant nearestHomeLoanConsultant) {
+        public PreviewPage(Run run,Preview preview,CustomerSubgraph graph) {
+            this(run,preview,graph,false,null);
+        }
+    }
 }

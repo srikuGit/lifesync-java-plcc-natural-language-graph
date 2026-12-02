@@ -31,9 +31,14 @@ class ConversationServiceTest {
     }
     @Test void startingCustomerFetchesProfileAndGraph(){assertEquals(profile,service.start("C1").profile());verify(mcp).customerGraph("C1",null);verifyNoInteractions(planner);}
     @Test void showGoalsListsAllProductsWithoutMerchantsOrOffers() throws Exception {
+        when(mcp.homeLoanConsultants("C1",List.of("G2"),5)).thenReturn(
+            new CustomerSubgraph("C1","Alex Walker",List.of(
+                new CustomerSubgraph.Goal("G2","Buy a home","HOME_PURCHASE","Home lending",
+                    List.of("HOME_PURCHASE"),"NO_MATCHING_CONSULTANTS",List.of()))));
         var state=service.start("C1");when(planner.plan(eq(state),eq(goals),anyString())).thenReturn(plan("GOALS",List.of("G1","G2")));
         var reply=service.turn(state,"Show my goals");assertEquals(2,reply.graph().goals().size());assertFalse(reply.showProviders());
-        assertTrue(reply.graph().goals().stream().allMatch(g->g.providers().isEmpty()));assertEquals(1,reply.toolCalls());
+        assertTrue(reply.graph().goals().stream().allMatch(g->g.providers().isEmpty()));assertEquals(2,reply.toolCalls());
+        verify(mcp).homeLoanConsultants("C1",List.of("G2"),5);
         verify(mcp,never()).plccMerchants(anyString(),anyList(),any(),any(),anyInt());
     }
     @Test void customShoppingQuestionsRequireOllama() {
@@ -91,6 +96,23 @@ class ConversationServiceTest {
     @Test void merchantRequestCannotRetrieveLoanProviders() throws Exception {
         var state=service.start("C1");when(planner.plan(eq(state),eq(goals),anyString())).thenReturn(plan("MERCHANTS",List.of("G2")));
         var reply=service.turn(state,"Find lenders for my home goal");assertEquals("PRODUCT_POLICY",reply.source());
+        verify(mcp,never()).plccMerchants(anyString(),anyList(),any(),any(),anyInt());
+    }
+    @Test void consultantActionUsesOnlyHomePurchaseGoalsAndDoesNotTriggerPlccConsent() {
+        var consultant=new CustomerSubgraph.Consultant("H1","Nearby consultant","Cascade Bank",
+            "100 Main St","Seattle","WA","98104",2.);
+        var homeGoal=new CustomerSubgraph.Goal("G2","Buy a home","HOME_PURCHASE","Home lending",
+            List.of("HOME_PURCHASE"),"MATCHED",List.of(),List.of(consultant));
+        when(mcp.homeLoanConsultants("C1",List.of("G2"),5))
+            .thenReturn(new CustomerSubgraph("C1","Alex Walker",List.of(homeGoal)));
+
+        var reply=service.turn(service.start("C1"),"Find home-loan consultants","CONSULTANTS");
+
+        assertEquals("MCP_HOME_LOAN_CONSULTANTS",reply.source());
+        assertTrue(reply.showProviders());
+        assertFalse(reply.showConsent());
+        assertEquals("H1",reply.graph().goals().getFirst().consultants().getFirst().id());
+        verify(mcp).homeLoanConsultants("C1",List.of("G2"),5);
         verify(mcp,never()).plccMerchants(anyString(),anyList(),any(),any(),anyInt());
     }
     @Test void followupPreservesOfferFiltersAndSortAndUsesBoundedTools() throws Exception {

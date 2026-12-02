@@ -47,6 +47,10 @@ public class GraphMcpClient {
         if(minDiscountPercent!=null)args.put("minDiscountPercent",minDiscountPercent);
         return scoped(customerId,read("find_plcc_merchants",args,CustomerSubgraph.class));
     }
+    public CustomerSubgraph homeLoanConsultants(String customerId,List<String> goalIds,int limit) {
+        return scoped(customerId,read("find_home_loan_consultants",
+            Map.of("customerId",customerId,"goalIds",goalIds,"limit",limit),CustomerSubgraph.class));
+    }
     /** Retained for campaign and compatibility consumers; non-PLCC details are stripped server-side. */
     public CustomerSubgraph customerGraph(String customerId,String product) {
         Map<String,Object> args=new HashMap<>();args.put("customerId",customerId);

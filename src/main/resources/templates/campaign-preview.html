@@ -4,7 +4,7 @@
 <a th:if="${runId == null}" th:href="@{/experience(customerId=${customerId})} + '#customer-profile'">Back to customer profile</a>
 <p class="notice error" role="alert" th:if="${emailError}" th:text="${emailError}"></p>
 <section class="panel pad" th:if="${previewError}"><h2>Preview unavailable</h2><p role="alert" th:text="${previewError}"></p></section>
-<div th:if="${page != null}"><section class="panel pad"><p><strong>Subject:</strong> <span th:text="${page.preview.subject}"></span></p><p class="muted" th:if="${runId != null}">Generated: <span th:text="${page.preview.generatedAt}"></span> · <span th:text="${page.preview.source == 'GRAPH_GROUNDED_LLM' ? 'AI-assisted introduction' : 'Factual introduction'}"></span></p><p class="muted" th:if="${runId != null}">The introduction was prepared during the campaign run. Provider facts and offer validity below are refreshed each time you open this preview.</p></section>
+<div th:if="${page != null}"><section class="panel pad"><p><strong>Subject:</strong> <span th:text="${page.preview.subject}"></span></p><p class="muted" th:if="${runId != null}">Generated: <span th:text="${page.preview.generatedAt}"></span> · <span th:text="${page.preview.source == 'GRAPH_GROUNDED_LLM' ? 'AI-assisted introduction' : 'Factual introduction'}"></span></p><p class="muted" th:if="${runId != null}">The introduction was prepared during the campaign run. Provider facts, offer validity and any home-loan referral below are refreshed each time you open this preview.</p></section>
 <section th:replace="~{email/campaign-content :: message}"></section>
 <section class="panel pad" th:if="${sendToken}">
 <p>To <strong th:text="${recipient}"></strong> (demo inbox)</p>

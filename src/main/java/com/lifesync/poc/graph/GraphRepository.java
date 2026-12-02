@@ -28,6 +28,7 @@ public class GraphRepository {
                 "CREATE CONSTRAINT merchant_ecn IF NOT EXISTS FOR (n:Merchant) REQUIRE n.ecn IS UNIQUE",
                 "CREATE CONSTRAINT merchant_id IF NOT EXISTS FOR (n:Merchant) REQUIRE n.merchantId IS UNIQUE",
                 "CREATE CONSTRAINT store_id IF NOT EXISTS FOR (n:Store) REQUIRE n.storeId IS UNIQUE",
+                "CREATE CONSTRAINT home_loan_consultant_id IF NOT EXISTS FOR (n:HomeLoanConsultant) REQUIRE n.consultantId IS UNIQUE",
                 "CREATE CONSTRAINT category_id IF NOT EXISTS FOR (n:Category) REQUIRE n.categoryId IS UNIQUE",
                 "CREATE CONSTRAINT recommendation_id IF NOT EXISTS FOR (n:Recommendation) REQUIRE n.recommendationId IS UNIQUE",
                 "CREATE CONSTRAINT email_preview_id IF NOT EXISTS FOR (n:EmailPreview) REQUIRE n.previewId IS UNIQUE",

@@ -48,6 +48,32 @@ class CustomerSubgraphServiceTest {
         assertEquals("GOAL_ONLY",service.load("C1","HOME_PURCHASE").goals().getFirst().status());
         verify(graph,never()).candidates(anyString(),anyString(),anyString());verifyNoInteractions(offers);
     }
+    @Test void homePurchaseReferralsAreOwnedSortedAndIndependentOfPlccStatus() {
+        customer("NONE",47.);
+        when(graph.goals("C1","")).thenReturn(List.of(goal("G1","HOME_PURCHASE"),goal("G2","PLCC")));
+        when(graph.homeLoanConsultants()).thenReturn(List.of(
+            new ProductGraphRepository.ConsultantFact("H2","Far","Bank B","2 Main St","Seattle","WA","98104",47.1,-122.),
+            new ProductGraphRepository.ConsultantFact("H1","Near","Bank A","1 Main St","Seattle","WA","98104",47.01,-122.)));
+
+        var result=service.findHomeLoanConsultants("C1",List.of("G1"),1);
+
+        var homeGoal=result.goals().getFirst();
+        assertEquals("MATCHED",homeGoal.status());
+        assertEquals(List.of("H1"),homeGoal.consultants().stream().map(CustomerSubgraph.Consultant::id).toList());
+        assertTrue(homeGoal.providers().isEmpty());
+        assertThrows(IllegalArgumentException.class,()->service.findHomeLoanConsultants("C1",List.of("G2"),5));
+        assertThrows(IllegalArgumentException.class,()->service.findHomeLoanConsultants("C1",List.of("FOREIGN"),5));
+        verify(graph).homeLoanConsultants();
+        verifyNoInteractions(offers);
+    }
+    @Test void homePurchaseReferralsRequireLocationAndBoundTheLimit() {
+        customer("ACTIVE",null);
+        when(graph.goals("C1","")).thenReturn(List.of(goal("G1","HOME_PURCHASE")));
+        assertEquals("NO_CUSTOMER_LOCATION",
+            service.findHomeLoanConsultants("C1",List.of("G1"),5).goals().getFirst().status());
+        verify(graph,never()).homeLoanConsultants();
+        assertThrows(IllegalArgumentException.class,()->service.findHomeLoanConsultants("C1",List.of(),0));
+    }
     @Test void scopesDeduplicatesAndRanksPlccProvidersByDistance() {
         customer("ACTIVE",47.);
         when(graph.goals("C1","PLCC")).thenReturn(List.of(goal("G1","PLCC")));

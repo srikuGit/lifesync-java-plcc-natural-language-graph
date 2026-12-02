@@ -29,9 +29,15 @@ downloads the models before starting the app.
 * “Show shops near me” or “Where can I get discounts?” uses MCP
   `find_plcc_merchants`. Only the current customer's PLCC goals may be selected;
   only ACTIVE holders can receive merchant/offer details.
-* Home purchase, refinancing and auto-loan goals stay visible as basic goals.
-  Their providers/offers are suppressed by the MCP projection itself, not just
-  hidden by the template.
+* Questions about a home loan, mortgage, or buying a home/house are scoped to
+  nearby consultant referrals for the customer's `HOME_PURCHASE` goals. The
+  Customer Agent also offers a **Home-loan help** shortcut. Results are ranked
+  by straight-line distance; refinance and auto-loan goals never return
+  consultants.
+* Home purchase, refinancing and auto-loan goals stay visible as basic goals
+  unless the customer asks about consultants for a home purchase. Lending and
+  auto loan providers/offers are otherwise suppressed by the MCP projection
+  itself, not just hidden by the template.
 * Follow-ups can refine the previous PLCC query: “Only within five miles”, “At
   least fifteen percent discount”, or “Explain that offer”. Unchanged filters,
   order, offer-only selection and limit are preserved. Exact offer terms remain
@@ -47,7 +53,9 @@ Neo4j inspection.
 ## Bounded Java tool calling
 
 `ConversationPlanner` asks Ollama for one JSON action constrained to GOALS,
-MERCHANTS, OFFERS, EXPLAIN or HELP. The schema uses the known goal-ID allow-list;
+MERCHANTS, OFFERS, CONSULTANTS, EXPLAIN or HELP. Home-lending and home-purchase
+phrases constrain the action to CONSULTANTS and the selected IDs to owned
+`HOME_PURCHASE` goals. The schema uses the known goal-ID allow-list;
 Java validates every ID, argument, field, limit and numeric bound before dispatch.
 The model cannot choose a customer ID, run Cypher, send email, or mutate consent.
 

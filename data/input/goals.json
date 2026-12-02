@@ -1290,7 +1290,7 @@
     }
   },
   {
-    "ecn": "843873040155",
+    "ecn": "542596361772",
     "goalId": "G044",
     "data": {
       "attributes": [
@@ -4493,6 +4493,1146 @@
             {
               "type": "BIG_PURCHASE_TYPE",
               "value": "SAVINGS"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "142208167094",
+    "goalId": "G151",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "180034225627",
+    "goalId": "G152",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "199116416263",
+    "goalId": "G153",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "210288042435",
+    "goalId": "G154",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "212561179971",
+    "goalId": "G155",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "223791672979",
+    "goalId": "G156",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "293986448733",
+    "goalId": "G157",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "320577213366",
+    "goalId": "G158",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "337514847785",
+    "goalId": "G159",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "358300638485",
+    "goalId": "G160",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "371963227644",
+    "goalId": "G161",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "394046290298",
+    "goalId": "G162",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "401786549473",
+    "goalId": "G163",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "404654951980",
+    "goalId": "G164",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "417042159633",
+    "goalId": "G165",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "417633413391",
+    "goalId": "G166",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "423154450680",
+    "goalId": "G167",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "457206182139",
+    "goalId": "G168",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "515977317514",
+    "goalId": "G169",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "542596361772",
+    "goalId": "G170",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "552265267166",
+    "goalId": "G171",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "565211177576",
+    "goalId": "G172",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "604722108831",
+    "goalId": "G173",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "613307752936",
+    "goalId": "G174",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "617320321954",
+    "goalId": "G175",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "642989904299",
+    "goalId": "G176",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "762232618125",
+    "goalId": "G177",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "783444956126",
+    "goalId": "G178",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "825244914506",
+    "goalId": "G179",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "843873040155",
+    "goalId": "G180",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "855681749500",
+    "goalId": "G181",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "870118483042",
+    "goalId": "G182",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "897797496112",
+    "goalId": "G183",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "899463732622",
+    "goalId": "G184",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "915808340637",
+    "goalId": "G185",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": []
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "856675130036",
+    "goalId": "G186",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "897797496112",
+    "goalId": "G187",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "142208167094",
+    "goalId": "G188",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "613307752936",
+    "goalId": "G189",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "565211177576",
+    "goalId": "G190",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "254325674257",
+    "goalId": "G191",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "210288042435",
+    "goalId": "G192",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "223791672979",
+    "goalId": "G193",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "330108830469",
+    "goalId": "G194",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "ecn": "187585444692",
+    "goalId": "G195",
+    "data": {
+      "attributes": [
+        {
+          "type": "HOME_PURCHASE",
+          "customName": "Buy a 3 bedroom house",
+          "image": {
+            "type": "CUSTOM_IMAGE",
+            "reference": "fictional-image"
+          },
+          "startYear": 2027,
+          "startDate": "01/01/2027",
+          "endYear": 2030,
+          "endDate": "01/12/2030",
+          "targetAmount": 80000,
+          "currency": "USD",
+          "recurringIntervals": 1,
+          "beneficiaries": [],
+          "additionalFields": [
+            {
+              "type": "BIG_PURCHASE_TYPE",
+              "value": "HOME_PURCHASE"
             }
           ]
         }

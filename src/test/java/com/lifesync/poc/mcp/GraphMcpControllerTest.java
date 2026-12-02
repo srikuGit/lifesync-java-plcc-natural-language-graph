@@ -69,5 +69,14 @@ class GraphMcpControllerTest {
         rpc("{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"find_plcc_merchants\",\"arguments\":{\"customerId\":\"C1\",\"maxDistanceMiles\":\"5\"}}}")
             .andExpect(jsonPath("$.error.code").value(-32602));
     }
+    @Test void homeConsultantToolIsSeparatelyScopedAndRejectsExtraArguments() throws Exception {
+        when(graph.findHomeLoanConsultants("C1",List.of("G-HOME"),3))
+            .thenReturn(new CustomerSubgraph("C1","Person",List.of()));
+        rpc("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"find_home_loan_consultants\",\"arguments\":{\"customerId\":\"C1\",\"goalIds\":[\"G-HOME\"],\"limit\":3}}}")
+            .andExpect(jsonPath("$.result.isError").value(false));
+        verify(graph).findHomeLoanConsultants("C1",List.of("G-HOME"),3);
+        rpc("{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"find_home_loan_consultants\",\"arguments\":{\"customerId\":\"C1\",\"goalIds\":[],\"distance\":5}}}")
+            .andExpect(jsonPath("$.error.code").value(-32602));
+    }
 
 }

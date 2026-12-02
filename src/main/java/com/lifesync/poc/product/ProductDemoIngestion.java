@@ -27,7 +27,10 @@ public class ProductDemoIngestion implements ApplicationRunner {
     public record Fixture(List<Map<String,Object>> products, List<Map<String,Object>> customers,
                           List<Map<String,Object>> goals, List<Map<String,Object>> merchants) {}
     @Override public void run(ApplicationArguments args) throws Exception {
-        Fixture fixture = mapper.readValue(input.toFile(),Fixture.class);
+        Fixture sourceFixture = mapper.readValue(input.toFile(),Fixture.class);
+        List<Map<String,Object>> goals=new ArrayList<>(sourceFixture.goals());
+        goals.addAll(homePurchaseGoals(sourceFixture.customers()));
+        Fixture fixture=new Fixture(sourceFixture.products(),sourceFixture.customers(),List.copyOf(goals),sourceFixture.merchants());
         validateOwnership(fixture);
         var classifiedGoals = classifyGoals(fixture);
         graph.createSchema();
@@ -94,6 +97,30 @@ public class ProductDemoIngestion implements ApplicationRunner {
                 return null;
             });
         }
+    }
+    List<Map<String,Object>> homePurchaseGoals(List<Map<String,Object>> customers) throws Exception {
+        Map<String,String> customerIdsByEcn=new HashMap<>();
+        for(var customer:customers) customerIdsByEcn.put((String)customer.get("ecn"),(String)customer.get("customerId"));
+        var source=mapper.readTree(input.getParent().resolve("goals.json").toFile());
+        if(!source.isArray())throw new IllegalArgumentException("goals.json must contain a JSON array");
+        List<Map<String,Object>> result=new ArrayList<>();
+        for(var entry:source) {
+            var attributes=entry.path("data").path("attributes");
+            if(!attributes.isArray()||attributes.isEmpty())
+                throw new IllegalArgumentException("Goal missing attributes");
+            var goal=attributes.get(0);
+            if(!"HOME_PURCHASE".equals(goal.path("type").asText()))continue;
+            String ecn=entry.path("ecn").asText();
+            String customerId=customerIdsByEcn.get(ecn);
+            if(customerId==null)throw new IllegalArgumentException("Home-purchase goal has no customer identity");
+            String goalId=entry.path("goalId").asText("");
+            String description=goal.path("customName").asText("");
+            if(goalId.isBlank()||description.isBlank())
+                throw new IllegalArgumentException("Home-purchase goal is missing its ID or description");
+            result.add(Map.of("goalId",goalId,"customerId",customerId,
+                "description",description,"productId","HOME_PURCHASE"));
+        }
+        return result;
     }
     List<Map<String,Object>> classifyGoals(Fixture fixture) {
         Map<Object,List<String>> categoriesByProduct = new HashMap<>();

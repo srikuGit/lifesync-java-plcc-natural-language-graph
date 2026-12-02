@@ -87,14 +87,38 @@ public class ManualCampaignService implements ApplicationRunner {
         Set<String> selected=Set.copyOf(preview.goalIds());
         current=new CustomerSubgraph(current.customerId(),current.displayName(),current.goals().stream().filter(g->selected.contains(g.goalId())).toList());
         // No model call during rendering; offers are refreshed by MCP and never stored in campaign nodes.
-        return new PreviewPage(run,preview,current);
+        return withHomeLoanConsultant(run,preview,current);
     }
     public PreviewPage profilePreview(String customerId) {
         CustomerSubgraph graph=currentGraph(customerId);
         var copy=CampaignPreviewComposer.factualCopy();
         var preview=new Preview(null,null,customerId,"READY",copy.subject(),copy.introduction(),
             copy.source(),graph.goals().stream().map(CustomerSubgraph.Goal::goalId).toList(),null,"");
-        return new PreviewPage(null,preview,graph);
+        return withHomeLoanConsultant(null,preview,graph);
+    }
+    private PreviewPage withHomeLoanConsultant(Run run,Preview preview,CustomerSubgraph graph) {
+        CustomerSubgraph ownedGoals=mcp.customerGoals(graph.customerId());
+        if(ownedGoals==null||!graph.customerId().equals(ownedGoals.customerId()))
+            throw new IllegalStateException("MCP customer scope mismatch");
+        List<String> homeGoalIds=ownedGoals.goals().stream()
+            .filter(g->"HOME_PURCHASE".equals(g.productId()))
+            .map(CustomerSubgraph.Goal::goalId).toList();
+        if(homeGoalIds.isEmpty())return new PreviewPage(run,preview,graph,false,null);
+
+        CustomerSubgraph referrals=mcp.homeLoanConsultants(graph.customerId(),homeGoalIds,1);
+        if(referrals==null||!graph.customerId().equals(referrals.customerId()))
+            throw new IllegalStateException("MCP customer scope mismatch");
+        Set<String> allowed=Set.copyOf(homeGoalIds);
+        var consultant=referrals.goals().stream()
+            .filter(g->"HOME_PURCHASE".equals(g.productId())&&allowed.contains(g.goalId()))
+            .flatMap(g->g.consultants().stream())
+            .min(Comparator.comparingDouble(CustomerSubgraph.Consultant::distanceMiles)
+                .thenComparing(CustomerSubgraph.Consultant::id))
+            .orElse(null);
+        if(referrals.goals().stream().anyMatch(g->!"HOME_PURCHASE".equals(g.productId())
+                ||!allowed.contains(g.goalId())||!g.providers().isEmpty()))
+            throw new IllegalStateException("MCP returned out-of-scope home-loan consultant results");
+        return new PreviewPage(run,preview,graph,true,consultant);
     }
     private CustomerSubgraph currentGraph(String customerId) {
         if(!repository.isActive(customerId))throw new IllegalStateException("This customer no longer has an ACTIVE PLCC account. The preview is unavailable.");

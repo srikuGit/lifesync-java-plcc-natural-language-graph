@@ -15,6 +15,8 @@ public class ProductGraphRepository {
     }
     public record GoalFact(String id, String description, String product, String productName,
                            List<String> categories) {}
+    public record ConsultantFact(String id, String name, String bankName, String addressLine,
+                                 String city, String state, String postalCode, double latitude, double longitude) {}
     public List<GoalFact> goals(String customerId, String productId) {
         try (Session session = driver.session()) {
             return session.executeRead(tx -> tx.run("""
@@ -53,6 +55,20 @@ public class ProductGraphRepository {
                     r.get("name").asString(),r.get("category").asString(),r.get("description").asString(""),
                     r.get("city").asString(""),r.get("state").asString(""),r.get("address").asString(""),
                     r.get("lat").asDouble(),r.get("lon").asDouble())));
+        }
+    }
+    public List<ConsultantFact> homeLoanConsultants() {
+        try (Session session = driver.session()) {
+            return session.executeRead(tx -> tx.run("""
+                MATCH (h:HomeLoanConsultant)
+                WHERE h.geocodeStatus='RESOLVED' AND h.latitude IS NOT NULL AND h.longitude IS NOT NULL
+                RETURN h.consultantId AS id,h.name AS name,h.bankName AS bank,
+                    h.addressLine AS address,h.city AS city,h.state AS state,h.postalCode AS postal,
+                    h.latitude AS lat,h.longitude AS lon
+                ORDER BY id
+                """).list(r -> new ConsultantFact(r.get("id").asString(),r.get("name").asString(),
+                    r.get("bank").asString(),r.get("address").asString(),r.get("city").asString(),
+                    r.get("state").asString(),r.get("postal").asString(),r.get("lat").asDouble(),r.get("lon").asDouble())));
         }
     }
     public Optional<CustomerProfile> profile(String customerId) {

@@ -35,10 +35,16 @@ introductions, pull `qwen2.5:1.5b` into Ollama and set `UI_CONTENT_ENABLED=true`
 goal IDs, or exceeds the bounded prompt budget, factual templates render the same
 goals, provider order and offers. Generated prose is plain text, not trusted HTML.
 
-`LEGACY_INGESTION_ENABLED=true` opts into the older semantic-only ingestion of
-`customers.json`, `goals.json` and `merchants.json`; that requires
-`nomic-embed-text`. Existing legacy goals already in Neo4j are included by the MCP
-projection as PLCC goals. The older processing scheduler is off by default;
+On startup, the active product ingestion reloads `products-demo.json` and also
+imports `HOME_PURCHASE` goals from `goals.json`, mapping source ECNs to the
+matching customer IDs. Other legacy goal types are not reclassified as PLCC by
+this path. `homeLoanConsultant.json` is upserted into Neo4j as
+`HomeLoanConsultant` nodes; the location ingestion geocodes those addresses
+before the customer-scoped consultant lookup ranks them by straight-line distance.
+
+`LEGACY_INGESTION_ENABLED=true` additionally opts into the older semantic-only
+ingestion of `customers.json`, `goals.json` and `merchants.json`; that requires
+`nomic-embed-text`. The older processing scheduler is off by default;
 `SCHEDULER_ENABLED=true` enables it for the legacy workflow.
 
 In the managed cloud environment, Gradle and JDK installations are under

@@ -3,7 +3,7 @@
 <title>DEMO bank · Banker Agent</title><link rel="stylesheet" href="/css/app.css?v=5" th:href="@{/css/app.css(v=5)}"></head>
 <body><header th:replace="~{fragments/agent-nav :: navigation('banker')}"></header>
 <main class="shell"><section class="hero"><div>
-<h1>Banker Agent</h1><p>Enter a customer ID to review the customer’s goals and find eligible nearby shops or PLCC discounts.</p></div></section>
+<h1>Banker Agent</h1><p>Enter a customer ID to review goals, find nearby shops or discounts, and locate consultants for home-purchase goals.</p></div></section>
 <section class="panel pad"><h2>Choose a customer</h2>
 <form id="customer-form" class="searchform" method="get" action="/experience" th:action="@{/experience}"><input type="hidden" name="fresh" value="true"><label for="customerId">Customer ID
 <input id="customerId" name="customerId" autocomplete="off" maxlength="64" required placeholder="C001" th:value="${customerIdInput}"></label>
@@ -23,13 +23,14 @@
 <p th:if="${profile.plccHolder()}"><a class="profile-email-link" th:href="@{/experience/{customer}/email(customer=${profile.customerId})}">View email with goals</a></p>
 </section>
 <section id="conversation" class="panel pad"><div class="chat-heading"><div><h2>Customer conversation</h2>
-<p>Select View Goals to see the customer’s goals. Ask about shops or discounts for eligible PLCC shopping goals.</p></div>
+<p>View the customer’s goals and nearby home-loan consultant referrals. Ask about shops or discounts for eligible PLCC shopping goals.</p></div>
 <button id="reset-chat" class="btn secondary" type="button">New chat</button></div>
 <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
 <div th:replace="~{fragments/conversation :: history(${messages})}"></div></div>
 <div class="chips chat-examples"><button type="button" class="btn secondary chat-example" data-action="GOALS" data-question="View Goals">View Goals</button>
-<button type="button" class="btn secondary chat-example" data-action="OFFERS" data-question="Find shopping discounts for this customer">Find discounts</button>
-<button type="button" class="btn secondary chat-example" data-action="MERCHANTS" data-question="Show shops near the customer">Shops near customer</button></div>
+<button type="button" class="btn secondary chat-example" data-action="OFFERS" data-question="Where can I get shopping discounts?">Find discounts</button>
+<button type="button" class="btn secondary chat-example" data-action="MERCHANTS" data-question="Show shops near the customer">Shops near customer</button>
+<button type="button" class="btn secondary chat-example" data-action="CONSULTANTS" data-question="Find home-loan consultants near me">Home-loan consultants</button></div>
 <form id="chat-form" class="searchform" th:data-chat-url="@{/experience/chat}" th:data-reset-url="@{/experience/reset}" th:attr="data-customer=${profile.customerId},data-conversation=${conversation.id()},data-token=${chatToken}">
 <label for="chat-question">Message<input id="chat-question" name="question" maxlength="500" required autocomplete="off"
 placeholder="Ask about the customer’s goals…" th:value="${questionInput}"></label><button class="btn" type="submit">Send</button></form>
@@ -38,5 +39,5 @@ placeholder="Ask about the customer’s goals…" th:value="${questionInput}"></
 <p class="notice" role="status" th:if="${consentNotice}" th:text="${consentNotice}"></p>
 <div id="contact-panel"><div th:replace="~{fragments/conversation :: contact}"></div></div>
 </div>
-<p class="footnote">Fictional data and illustrative locations/offers only. Home lending and auto-loan goals can be listed; their provider and offer details are not displayed. Chat cannot open accounts, send emails or change consent. Open Email Preview to review and send a demo email.</p>
+<p class="footnote">Fictional data and illustrative locations, offers and consultant referrals only. Consultant details are available for home-purchase goals; refinance and auto-loan goals remain goal-only. Chat cannot open accounts, send emails or change consent. Open Email Preview to review demo campaign content.</p>
 </main><script src="/js/experience.js?v=8" th:src="@{/js/experience.js(v=8)}" defer></script></body></html>

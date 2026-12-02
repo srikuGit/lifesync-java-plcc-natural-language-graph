@@ -8,6 +8,17 @@
 <div class="merchant" th:each="provider : ${goal.providers}"><h4 th:text="${provider.name}"></h4><p><span th:text="${provider.city}"></span>, <span th:text="${provider.state}"></span> · <span th:text="${provider.distanceLabel()}"></span> from the customer’s mapped address</p>
 <p th:if="${provider.directionsUrl() != null}"><a th:href="${provider.directionsUrl()}" target="_blank" rel="noopener noreferrer">Google Maps directions to demo location</a> <small>Enter your starting point in Google Maps.</small></p>
 <p th:if="${#lists.isEmpty(provider.offers)}">No current offers available.</p><div class="reason" th:each="offer : ${provider.offers}"><strong th:text="${offer.title}"></strong><p th:if="${offer.discountPercent != null}" th:text="|${offer.discountPercent}% illustrative discount|"></p><p th:text="${offer.terms}"></p><p class="muted" th:text="|Valid ${offer.validFrom} through ${offer.validUntil}|"></p></div></div></article>
+<section class="chat-goal" th:if="${page.hasHomePurchaseGoal}">
+<h3>Home-loan consultant near you</h3>
+<div class="merchant" th:if="${page.nearestHomeLoanConsultant != null}">
+<h4 th:text="${page.nearestHomeLoanConsultant.name}">Consultant</h4>
+<p th:text="${page.nearestHomeLoanConsultant.bankName}">Bank</p>
+<p th:text="|${page.nearestHomeLoanConsultant.addressLine}, ${page.nearestHomeLoanConsultant.city}, ${page.nearestHomeLoanConsultant.state} ${page.nearestHomeLoanConsultant.postalCode}|">Address</p>
+<p th:text="${page.nearestHomeLoanConsultant.distanceLabel()}">Distance</p>
+</div>
+<p th:if="${page.nearestHomeLoanConsultant == null}">No located home-loan consultant is currently available near your address.</p>
+<p class="muted">Illustrative referral only; this is not a loan offer or recommendation.</p>
+</section>
 <p>Best regards,<br>DEMO bank</p></section>
 </body>
 </html>

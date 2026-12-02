@@ -56,6 +56,8 @@ class CustomerExperienceRoutingTest {
             .andExpect(content().string(containsString("href=\"/bank/customer-agent\" aria-current=\"page\"")))
             .andExpect(content().string(containsString("Hi, Alex")))
             .andExpect(content().string(containsString("data-chat-url=\"/bank/customer-agent/chat\"")))
+            .andExpect(content().string(containsString("data-action=\"CONSULTANTS\"")))
+            .andExpect(content().string(containsString("Home-loan help")))
             .andReturn();
         var token=(String)page.getModelAndView().getModel().get("chatToken");
         var payload=new ObjectMapper().writeValueAsString(

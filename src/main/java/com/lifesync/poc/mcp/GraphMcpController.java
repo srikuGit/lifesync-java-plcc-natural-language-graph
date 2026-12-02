@@ -62,6 +62,7 @@ public class GraphMcpController {
             case "get_customer_subgraph" -> Set.of("customerId","productId");
             case "get_customer_profile","list_customer_goals" -> Set.of("customerId");
             case "find_plcc_merchants" -> Set.of("customerId","goalIds","maxDistanceMiles","minDiscountPercent","limit","sort");
+            case "find_home_loan_consultants" -> Set.of("customerId","goalIds","limit");
             default -> throw new IllegalArgumentException("Unknown tool");
         };
         JsonNode args=params.path("arguments");
@@ -77,15 +78,14 @@ public class GraphMcpController {
                     if(args.has("productId")&&!args.get("productId").isTextual())throw new IllegalArgumentException("productId must be a string.");
                     yield graph.load(customer,args.path("productId").asText(""));
                 }
+                case "find_home_loan_consultants" -> {
+                    List<String> ids=goalIds(args);
+                    if(args.has("limit")&&(!args.get("limit").isIntegralNumber()||!args.get("limit").canConvertToInt()))
+                        throw new IllegalArgumentException("limit must be an integer.");
+                    yield graph.findHomeLoanConsultants(customer,ids,args.path("limit").asInt(5));
+                }
                 default -> {
-                    List<String> ids=new ArrayList<>();
-                    if(args.has("goalIds")) {
-                        if(!args.get("goalIds").isArray()||args.get("goalIds").size()>200)throw new IllegalArgumentException("Invalid goalIds.");
-                        for(var id:args.get("goalIds")) {
-                            if(!id.isTextual())throw new IllegalArgumentException("Goal IDs must be strings.");
-                            ids.add(id.asText());
-                        }
-                    }
+                    List<String> ids=goalIds(args);
                     if(args.has("limit")&&(!args.get("limit").isIntegralNumber()||!args.get("limit").canConvertToInt()))
                         throw new IllegalArgumentException("limit must be an integer.");
                     var sort=args.path("sort").asText("DISTANCE");
@@ -122,8 +122,23 @@ public class GraphMcpController {
                     "maxDistanceMiles",Map.of("type",List.of("number","null"),"minimum",0,"maximum",10000),
                     "minDiscountPercent",Map.of("type",List.of("number","null"),"minimum",0,"maximum",100),
                     "limit",Map.of("type","integer","minimum",1,"maximum",5),
-                    "sort",Map.of("type","string","enum",List.of("DISTANCE","DISCOUNT"))))
+                    "sort",Map.of("type","string","enum",List.of("DISTANCE","DISCOUNT")))),
+            tool("find_home_loan_consultants","Find nearby consultants for this customer's HOME_PURCHASE goals. Foreign and non-home-purchase goal IDs are rejected. Empty goalIds selects all owned HOME_PURCHASE goals.",
+                Map.of("customerId",customer,"goalIds",Map.of("type","array","maxItems",200,"uniqueItems",true,"items",Map.of("type","string","pattern","^[A-Za-z0-9_-]{1,80}$")),
+                    "limit",Map.of("type","integer","minimum",1,"maximum",5)))
         );
+    }
+    private static List<String> goalIds(JsonNode args) {
+        List<String> ids=new ArrayList<>();
+        if(args.has("goalIds")) {
+            if(!args.get("goalIds").isArray()||args.get("goalIds").size()>200)
+                throw new IllegalArgumentException("Invalid goalIds.");
+            for(var id:args.get("goalIds")) {
+                if(!id.isTextual())throw new IllegalArgumentException("Goal IDs must be strings.");
+                ids.add(id.asText());
+            }
+        }
+        return ids;
     }
     private static Map<String,Object> tool(String name,String description,Map<String,Object> properties) {
         return Map.of("name",name,"description",description,

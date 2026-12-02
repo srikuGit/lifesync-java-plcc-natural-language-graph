@@ -12,7 +12,7 @@
 <main class="customer-agent-shell">
   <section class="customer-agent-intro" aria-labelledby="customer-agent-title">
     <h1 id="customer-agent-title">Customer Agent</h1>
-    <p>Explore your goals, find nearby shops, and check available offers.</p>
+    <p>Explore your goals, find nearby shops, check offers, or get help with a home purchase.</p>
     <form id="customer-form" class="customer-agent-lookup" th:unless="${signedIn}" method="get" th:action="@{/customer-agent}">
       <input type="hidden" name="fresh" value="true">
       <label for="customerId">Your customer ID</label>
@@ -42,6 +42,7 @@
       <button type="button" class="btn secondary chat-example" data-action="GOALS" data-question="Show my goals">My goals</button>
       <button type="button" class="btn secondary chat-example" data-action="MERCHANTS" data-question="Show shops near me">Nearby shops</button>
       <button type="button" class="btn secondary chat-example" data-action="OFFERS" data-question="What discounts are available to me?">Available offers</button>
+      <button type="button" class="btn secondary chat-example" data-action="CONSULTANTS" data-question="Find home-loan consultants near me">Home-loan help</button>
     </div>
     <form id="chat-form" class="customer-agent-composer" th:data-chat-url="@{/customer-agent/chat}"
           th:data-reset-url="@{/customer-agent/reset}"

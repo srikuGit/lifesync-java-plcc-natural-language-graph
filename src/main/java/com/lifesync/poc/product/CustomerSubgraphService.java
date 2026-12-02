@@ -55,6 +55,41 @@ public class CustomerSubgraphService {
             .filter(g->selected.isEmpty()||selected.contains(g.id())).toList();
         return assemble(customer,requested,true,maxDistanceMiles,minDiscountPercent,limit,sortByDiscount);
     }
+    public CustomerSubgraph findHomeLoanConsultants(String customerId,List<String> goalIds,int limit) {
+        if(limit<1||limit>5)throw new IllegalArgumentException("Consultant limit must be between 1 and 5.");
+        Set<String> selected=validatedGoalIds(goalIds);
+        Customer customer=customer(customerId);
+        List<ProductGraphRepository.GoalFact> all=goals(customerId,"");
+        List<ProductGraphRepository.GoalFact> homeGoals=all.stream()
+            .filter(g->"HOME_PURCHASE".equals(g.product())).toList();
+        Set<String> allowed=new HashSet<>();
+        homeGoals.forEach(g->allowed.add(g.id()));
+        if(!allowed.containsAll(selected))
+            throw new IllegalArgumentException("Requested goals must be this customer's home-purchase goals.");
+        List<ProductGraphRepository.GoalFact> requested=homeGoals.stream()
+            .filter(g->selected.isEmpty()||selected.contains(g.id())).toList();
+        List<ProductGraphRepository.ConsultantFact> candidates=requested.isEmpty()
+            ||customer.latitude()==null||customer.longitude()==null
+            ?List.of():graph.homeLoanConsultants();
+        List<CustomerSubgraph.Goal> result=new ArrayList<>();
+        for(var goal:requested) {
+            String status="NO_CUSTOMER_LOCATION";
+            List<CustomerSubgraph.Consultant> consultants=List.of();
+            if(customer.latitude()!=null&&customer.longitude()!=null) {
+                consultants=candidates.stream().map(c->new CustomerSubgraph.Consultant(c.id(),c.name(),c.bankName(),
+                        c.addressLine(),c.city(),c.state(),c.postalCode(),
+                        distances.miles(customer.latitude(),customer.longitude(),c.latitude(),c.longitude())))
+                    .filter(c->Double.isFinite(c.distanceMiles()))
+                    .sorted(Comparator.comparingDouble(CustomerSubgraph.Consultant::distanceMiles)
+                        .thenComparing(CustomerSubgraph.Consultant::id))
+                    .limit(limit).toList();
+                status=consultants.isEmpty()?"NO_MATCHING_CONSULTANTS":"MATCHED";
+            }
+            result.add(new CustomerSubgraph.Goal(goal.id(),goal.description(),goal.product(),goal.productName(),
+                goal.categories(),status,List.of(),consultants));
+        }
+        return new CustomerSubgraph(customer.customerId(),customer.name(),List.copyOf(result));
+    }
     private Customer customer(String customerId) {
         validateCustomerId(customerId);
         return graph.customer(customerId).orElseThrow(()->new NoSuchElementException("No customer found."));
@@ -63,6 +98,13 @@ public class CustomerSubgraphService {
         var goals=graph.goals(customer,product);
         if(goals.size()>200)throw new IllegalArgumentException("Customer graph exceeds the limit of 200 goals.");
         return goals;
+    }
+    private static Set<String> validatedGoalIds(List<String> goalIds) {
+        if(goalIds==null||goalIds.size()>200)throw new IllegalArgumentException("Invalid goal selection.");
+        Set<String> selected=new LinkedHashSet<>();
+        for(String id:goalIds)if(id==null||!id.matches("[A-Za-z0-9_-]{1,80}")||!selected.add(id))
+            throw new IllegalArgumentException("Invalid or duplicate goal ID.");
+        return selected;
     }
     private CustomerSubgraph assemble(Customer customer,List<ProductGraphRepository.GoalFact> goals,
             boolean includeDetails,Double maxDistanceMiles,Double minDiscountPercent,int limit,boolean sortByDiscount) {
