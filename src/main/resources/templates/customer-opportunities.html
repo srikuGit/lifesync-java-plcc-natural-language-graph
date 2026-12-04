@@ -1,0 +1,25 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEMO bank · Customer Opportunities</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments/agent-nav :: navigation('opportunities')}"></header>
+<main class="shell"><section class="hero"><div><div class="eyebrow">INTERNAL STAFF VIEW</div><h1>Customer Opportunities</h1><p>Review available product details for each customer. Internal matching information is not shown.</p></div></section>
+<section class="panel pad"><h2>Customer opportunities</h2>
+<p class="muted" th:if="${#lists.isEmpty(opportunities)}">No customer opportunities are currently available.</p>
+<div class="table-wrap" th:unless="${#lists.isEmpty(opportunities)}"><table id="opportunity-table"><thead><tr>
+<th><div class="opportunity-column-heading">Customer ID<details class="column-filter">
+<summary aria-label="Filter by customer ID" title="Filter by customer ID"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12L9.5 8v4l-3 1V8L2 3z"/></svg></summary>
+<div class="column-filter-popover"><label>Filter customer IDs<input type="search" data-column-filter="0" placeholder="Search IDs"></label><button type="button" class="btn secondary" data-clear-filter="0">Clear</button></div>
+</details></div></th>
+<th><div class="opportunity-column-heading">Customer name<details class="column-filter">
+<summary aria-label="Filter by customer name" title="Filter by customer name"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12L9.5 8v4l-3 1V8L2 3z"/></svg></summary>
+<div class="column-filter-popover"><label>Filter customer names<input type="search" data-column-filter="1" placeholder="Search names"></label><button type="button" class="btn secondary" data-clear-filter="1">Clear</button></div>
+</details></div></th>
+<th>Opportunity</th><th>Details</th></tr></thead><tbody>
+<tr th:each="opportunity : ${opportunities}"><td th:text="${opportunity.customerId}">C001</td><td th:text="${opportunity.customerName}">Alex Walker</td><td th:text="${opportunity.label}">PLCC offers</td>
+<td><button type="button" class="btn secondary opportunity-details-button"
+    th:attr="data-details-url=@{/opportunities/{customer}/{product}(customer=${opportunity.customerId},product=${opportunity.productId})},aria-label=|View ${opportunity.label} for ${opportunity.customerName}|">View details</button></td></tr>
+</tbody></table><p id="opportunity-filter-empty" class="muted" hidden>No customer opportunities match these filters.</p></div></section>
+<dialog id="opportunity-dialog" class="opportunity-dialog" aria-labelledby="opportunity-dialog-title">
+<div class="opportunity-dialog-header"><h2 id="opportunity-dialog-title">Opportunity details</h2><button type="button" class="btn secondary" data-close-dialog>Close</button></div>
+<div id="opportunity-dialog-content" aria-live="polite"><p class="muted">Select an opportunity to view details.</p></div>
+</dialog>
+<p class="footnote">Internal demonstration. PLCC offer terms are illustrative; home-loan consultant details are referrals, not loan offers or recommendations.</p></main>
+<script th:src="@{/js/customer-opportunities.js}" defer></script></body></html>

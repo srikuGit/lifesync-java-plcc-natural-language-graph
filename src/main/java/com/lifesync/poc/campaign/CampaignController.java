@@ -21,6 +21,7 @@ public class CampaignController {
     private final CampaignEmailDelivery delivery;
     private static final String SEND_TOKEN = "campaignEmailSendToken";
     private static final int MAX_SEND_TOKENS = 20;
+    private static final int DEFAULT_PREVIEW_LIMIT = 10;
     private record PreviewOrigin(String runId, String customerId) {}
     private static final class SendTokens extends LinkedHashMap<String, PreviewOrigin> {
         @Override
@@ -54,9 +55,21 @@ public class CampaignController {
         }
     }
     @GetMapping("/campaigns/{runId}")
-    public String run(@PathVariable String runId,Model model) {
+    public String run(@PathVariable String runId,@RequestParam(required=false) String customerId,Model model) {
         model.addAttribute("run",campaigns.run(runId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Campaign run not found.")));
-        model.addAttribute("previews",campaigns.previews(runId));return "campaign-run";
+        Set<String> customerIds=customerId==null?Set.of():Arrays.stream(customerId.split(","))
+            .map(String::strip).filter(id->!id.isEmpty())
+            .map(id->id.toLowerCase(Locale.ROOT)).collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new));
+        String filter=String.join(", ",customerIds);
+        List<CampaignModels.Preview> previews=campaigns.previews(runId).stream()
+            .filter(preview->customerIds.isEmpty()
+                ?true:customerIds.contains(preview.customerId().toLowerCase(Locale.ROOT)))
+            .limit(customerIds.isEmpty()?DEFAULT_PREVIEW_LIMIT:Long.MAX_VALUE)
+            .toList();
+        model.addAttribute("previews",previews);
+        model.addAttribute("customerFilter",filter);
+        model.addAttribute("previewFilterApplied",!customerIds.isEmpty());
+        return "campaign-run";
     }
     @GetMapping({"/campaigns/{runId}/previews/{customerId}", "/experience/{customerId}/email"})
     public String preview(@PathVariable(required = false) String runId, @PathVariable String customerId,

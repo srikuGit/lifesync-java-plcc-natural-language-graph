@@ -12,12 +12,15 @@
 <h3>Home-loan consultant near you</h3>
 <div class="merchant" th:if="${page.nearestHomeLoanConsultant != null}">
 <h4 th:text="${page.nearestHomeLoanConsultant.name}">Consultant</h4>
+<p><span class="rating-stars" role="img" style="color:#b7791f" th:aria-label="${page.nearestHomeLoanConsultant.ratingDescription()}" th:text="${page.nearestHomeLoanConsultant.ratingStars()}">★★★★★</span>
+<span th:text="${page.nearestHomeLoanConsultant.ratingDescription()}">4.8 out of 5 stars, 42 reviews</span></p>
 <p th:text="${page.nearestHomeLoanConsultant.bankName}">Bank</p>
+<p th:text="|Phone: ${page.nearestHomeLoanConsultant.phoneNumber}|">Phone</p>
 <p th:text="|${page.nearestHomeLoanConsultant.addressLine}, ${page.nearestHomeLoanConsultant.city}, ${page.nearestHomeLoanConsultant.state} ${page.nearestHomeLoanConsultant.postalCode}|">Address</p>
 <p th:text="${page.nearestHomeLoanConsultant.distanceLabel()}">Distance</p>
 </div>
 <p th:if="${page.nearestHomeLoanConsultant == null}">No located home-loan consultant is currently available near your address.</p>
-<p class="muted">Illustrative referral only; this is not a loan offer or recommendation.</p>
+<p class="muted">Ratings and review counts are illustrative demo data. This is not a loan offer or recommendation.</p>
 </section>
 <p>Best regards,<br>DEMO bank</p></section>
 </body>

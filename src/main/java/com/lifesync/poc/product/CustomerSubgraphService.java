@@ -77,7 +77,7 @@ public class CustomerSubgraphService {
             List<CustomerSubgraph.Consultant> consultants=List.of();
             if(customer.latitude()!=null&&customer.longitude()!=null) {
                 consultants=candidates.stream().map(c->new CustomerSubgraph.Consultant(c.id(),c.name(),c.bankName(),
-                        c.addressLine(),c.city(),c.state(),c.postalCode(),
+                        c.phoneNumber(),c.rating(),c.reviewCount(),c.addressLine(),c.city(),c.state(),c.postalCode(),
                         distances.miles(customer.latitude(),customer.longitude(),c.latitude(),c.longitude())))
                     .filter(c->Double.isFinite(c.distanceMiles()))
                     .sorted(Comparator.comparingDouble(CustomerSubgraph.Consultant::distanceMiles)

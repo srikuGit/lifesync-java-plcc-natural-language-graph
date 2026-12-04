@@ -52,14 +52,18 @@ class CustomerSubgraphServiceTest {
         customer("NONE",47.);
         when(graph.goals("C1","")).thenReturn(List.of(goal("G1","HOME_PURCHASE"),goal("G2","PLCC")));
         when(graph.homeLoanConsultants()).thenReturn(List.of(
-            new ProductGraphRepository.ConsultantFact("H2","Far","Bank B","2 Main St","Seattle","WA","98104",47.1,-122.),
-            new ProductGraphRepository.ConsultantFact("H1","Near","Bank A","1 Main St","Seattle","WA","98104",47.01,-122.)));
+            new ProductGraphRepository.ConsultantFact("H2","Far","Bank B","425-555-0102",4.2,28,"2 Main St","Seattle","WA","98104",47.1,-122.),
+            new ProductGraphRepository.ConsultantFact("H1","Near","Bank A","206-555-0101",4.8,94,"1 Main St","Seattle","WA","98104",47.01,-122.)));
 
         var result=service.findHomeLoanConsultants("C1",List.of("G1"),1);
 
         var homeGoal=result.goals().getFirst();
         assertEquals("MATCHED",homeGoal.status());
         assertEquals(List.of("H1"),homeGoal.consultants().stream().map(CustomerSubgraph.Consultant::id).toList());
+        assertEquals("206-555-0101",homeGoal.consultants().getFirst().phoneNumber());
+        assertEquals(4.8,homeGoal.consultants().getFirst().rating());
+        assertEquals(94,homeGoal.consultants().getFirst().reviewCount());
+        assertEquals("★★★★★",homeGoal.consultants().getFirst().ratingStars());
         assertTrue(homeGoal.providers().isEmpty());
         assertThrows(IllegalArgumentException.class,()->service.findHomeLoanConsultants("C1",List.of("G2"),5));
         assertThrows(IllegalArgumentException.class,()->service.findHomeLoanConsultants("C1",List.of("FOREIGN"),5));

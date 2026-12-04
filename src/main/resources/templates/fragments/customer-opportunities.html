@@ -1,0 +1,19 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><body>
+<section th:fragment="details(details)" class="opportunity-details">
+<h3 th:text="${details.title}">Opportunity details</h3>
+<p class="muted" th:if="${!#strings.isEmpty(details.emptyMessage)}" th:text="${details.emptyMessage}"></p>
+<div class="opportunity-detail-list" th:if="${!#lists.isEmpty(details.offers)}">
+<article class="merchant" th:each="offer : ${details.offers}">
+<h3 th:text="${offer.title}">Illustrative offer</h3><p><strong th:text="${offer.merchantName}">Provider</strong>
+<span th:text="| · ${offer.city}, ${offer.state} · ${offer.distanceLabel}|"></span></p><p th:text="${offer.terms}">Terms</p>
+</article></div>
+<div class="opportunity-detail-list" th:if="${!#lists.isEmpty(details.consultants)}">
+<article class="merchant" th:each="consultant : ${details.consultants}">
+<div class="merchant-title"><h3 th:text="${consultant.name}">Consultant</h3><span class="distance" th:text="${consultant.distanceLabel()}">Distance</span></div>
+<p><span class="rating-stars" role="img" style="color:#b7791f" th:aria-label="${consultant.ratingDescription()}" th:text="${consultant.ratingStars()}">★★★★★</span>
+<span th:text="${consultant.ratingDescription()}">4.8 out of 5 stars, 42 reviews</span></p>
+<p th:text="${consultant.bankName}">Bank</p><p th:text="|Phone: ${consultant.phoneNumber}|">Phone</p>
+<p th:text="|${consultant.addressLine}, ${consultant.city}, ${consultant.state} ${consultant.postalCode}|">Address</p>
+</article></div>
+<p class="muted" th:if="${!#lists.isEmpty(details.consultants)}">Illustrative referrals only; these are not loan offers or recommendations.</p>
+</section></body></html>

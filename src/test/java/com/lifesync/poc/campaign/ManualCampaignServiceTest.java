@@ -76,9 +76,9 @@ class ManualCampaignServiceTest {
         var homeGoal=new CustomerSubgraph.Goal("G-HOME","Buy a home","HOME_PURCHASE",
             "Home purchase",List.of("HOME_PURCHASE"),"GOAL_ONLY",List.of());
         var farther=new CustomerSubgraph.Consultant("H2","Farther consultant","Bank B",
-            "200 Main St","Seattle","WA","98104",2.4);
+            "425-555-0102",4.2,28,"200 Main St","Seattle","WA","98104",2.4);
         var nearest=new CustomerSubgraph.Consultant("H1","Nearest consultant","Bank A",
-            "100 Main St","Seattle","WA","98104",0.8);
+            "206-555-0101",4.8,94,"100 Main St","Seattle","WA","98104",0.8);
         when(repository.run("R1")).thenReturn(Optional.of(run));
         when(repository.preview("R1","C001")).thenReturn(Optional.of(saved));
         when(repository.isActive("C001")).thenReturn(true);

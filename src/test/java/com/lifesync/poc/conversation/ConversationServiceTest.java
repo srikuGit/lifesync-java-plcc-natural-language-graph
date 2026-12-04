@@ -100,7 +100,7 @@ class ConversationServiceTest {
     }
     @Test void consultantActionUsesOnlyHomePurchaseGoalsAndDoesNotTriggerPlccConsent() {
         var consultant=new CustomerSubgraph.Consultant("H1","Nearby consultant","Cascade Bank",
-            "100 Main St","Seattle","WA","98104",2.);
+            "206-555-0101",4.7,36,"100 Main St","Seattle","WA","98104",2.);
         var homeGoal=new CustomerSubgraph.Goal("G2","Buy a home","HOME_PURCHASE","Home lending",
             List.of("HOME_PURCHASE"),"MATCHED",List.of(),List.of(consultant));
         when(mcp.homeLoanConsultants("C1",List.of("G2"),5))
@@ -112,6 +112,8 @@ class ConversationServiceTest {
         assertTrue(reply.showProviders());
         assertFalse(reply.showConsent());
         assertEquals("H1",reply.graph().goals().getFirst().consultants().getFirst().id());
+        assertEquals(4.7,reply.graph().goals().getFirst().consultants().getFirst().rating());
+        assertEquals(36,reply.graph().goals().getFirst().consultants().getFirst().reviewCount());
         verify(mcp).homeLoanConsultants("C1",List.of("G2"),5);
         verify(mcp,never()).plccMerchants(anyString(),anyList(),any(),any(),anyInt());
     }

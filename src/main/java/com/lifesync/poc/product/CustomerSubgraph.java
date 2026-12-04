@@ -40,8 +40,18 @@ public record CustomerSubgraph(String customerId, String displayName, List<Goal>
             return String.format(java.util.Locale.ROOT,"%.1f mi",distanceMiles);
         }
     }
-    public record Consultant(String id, String name, String bankName, String addressLine,
-                             String city, String state, String postalCode, double distanceMiles) {
+    public record Consultant(String id, String name, String bankName, String phoneNumber, double rating,
+                             int reviewCount, String addressLine, String city, String state, String postalCode,
+                             double distanceMiles) {
+        public String ratingStars() {
+            int stars=(int)Math.round(rating);
+            return "★".repeat(stars)+"☆".repeat(5-stars);
+        }
+
+        public String ratingDescription() {
+            return String.format(java.util.Locale.ROOT,"%.1f out of 5 stars, %d reviews",rating,reviewCount);
+        }
+
         public String distanceLabel() {
             if (distanceMiles < 0.000001) return "Same mapped location";
             if (distanceMiles < 0.1) return "<0.1 mi";

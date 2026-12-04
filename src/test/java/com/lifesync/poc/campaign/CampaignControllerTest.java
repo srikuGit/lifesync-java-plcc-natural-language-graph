@@ -28,6 +28,79 @@ class CampaignControllerTest {
         mvc.perform(get("/campaigns")).andExpect(status().isOk()).andExpect(view().name("campaign-list"));
         verify(campaigns,never()).start(anyInt());
     }
+    @Test void campaignRunShowsTenPreviewsByDefaultAndFiltersCustomerIdCaseInsensitively() throws Exception {
+        when(campaigns.run("R1")).thenReturn(java.util.Optional.of(new CampaignModels.Run(
+            "R1","COMPLETED","now","now",12,12,0,0)));
+        when(campaigns.previews("R1")).thenReturn(java.util.stream.IntStream.rangeClosed(1,12)
+            .mapToObj(index->runPreview("C%03d".formatted(index))).toList());
+
+        var defaultResult=mvc.perform(get("/campaigns/R1")).andExpect(status().isOk())
+            .andExpect(view().name("campaign-run")).andReturn();
+        var defaultModel=defaultResult.getModelAndView().getModel();
+        org.junit.jupiter.api.Assertions.assertEquals(10,((List<?>)defaultModel.get("previews")).size());
+        org.junit.jupiter.api.Assertions.assertEquals(false,defaultModel.get("previewFilterApplied"));
+
+        var filteredResult=mvc.perform(get("/campaigns/R1").param("customerId"," c001 "))
+            .andExpect(status().isOk()).andReturn();
+        var filteredModel=filteredResult.getModelAndView().getModel();
+        var filtered=(List<?>)filteredModel.get("previews");
+        org.junit.jupiter.api.Assertions.assertEquals(1,filtered.size());
+        org.junit.jupiter.api.Assertions.assertEquals("C001",((CampaignModels.Preview)filtered.getFirst()).customerId());
+        org.junit.jupiter.api.Assertions.assertEquals(true,filteredModel.get("previewFilterApplied"));
+    }
+
+    @Test void campaignRunFiltersMultipleCommaSeparatedCustomerIds() throws Exception {
+        when(campaigns.run("R1")).thenReturn(java.util.Optional.of(new CampaignModels.Run(
+            "R1","COMPLETED","now","now",3,3,0,0)));
+        when(campaigns.previews("R1")).thenReturn(List.of(
+            runPreview("C001"),runPreview("C002"),runPreview("C003")));
+
+        var result=mvc.perform(get("/campaigns/R1").param("customerId"," c001, , C003 "))
+            .andExpect(status().isOk()).andReturn();
+        var model=result.getModelAndView().getModel();
+
+        org.junit.jupiter.api.Assertions.assertEquals(List.of("C001","C003"),
+            ((List<?>)model.get("previews")).stream()
+                .map(preview->((CampaignModels.Preview)preview).customerId()).toList());
+        org.junit.jupiter.api.Assertions.assertEquals("c001, c003",model.get("customerFilter"));
+    }
+
+    @Test void customerPreviewFilterReturnsNoRowsForUnknownCustomer() throws Exception {
+        when(campaigns.run("R1")).thenReturn(java.util.Optional.of(new CampaignModels.Run(
+            "R1","COMPLETED","now","now",1,1,0,0)));
+        when(campaigns.previews("R1")).thenReturn(List.of(runPreview("C001")));
+
+        var result=mvc.perform(get("/campaigns/R1").param("customerId","C999"))
+            .andExpect(status().isOk()).andReturn();
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+            ((List<?>)result.getModelAndView().getModel().get("previews")).isEmpty());
+    }
+
+    @Test void campaignRunTemplateRendersCustomerFilterAndMatchingPreview() throws Exception {
+        when(campaigns.run("R1")).thenReturn(java.util.Optional.of(new CampaignModels.Run(
+            "R1","COMPLETED","now","now",1,1,0,0)));
+        when(campaigns.previews("R1")).thenReturn(List.of(runPreview("C001"),runPreview("C002")));
+        var resolver=new ClassLoaderTemplateResolver();
+        resolver.setPrefix("templates/");
+        resolver.setSuffix(".html");
+        resolver.setTemplateMode("HTML");
+        var engine=new SpringTemplateEngine();
+        engine.setTemplateResolver(resolver);
+        var views=new ThymeleafViewResolver();
+        views.setTemplateEngine(engine);
+        var rendered=MockMvcBuilders.standaloneSetup(new CampaignController(campaigns,delivery))
+            .setViewResolvers(views).build();
+
+        rendered.perform(get("/campaigns/R1").param("customerId","c001"))
+            .andExpect(status().isOk())
+            .andExpect(content().string(containsString("name=\"customerId\"")))
+            .andExpect(content().string(containsString("value=\"c001\"")))
+            .andExpect(content().string(containsString("class=\"searchform\"")))
+            .andExpect(content().string(containsString(">C001</td>")))
+            .andExpect(content().string(org.hamcrest.Matchers.not(containsString(">C002</td>"))))
+            .andExpect(content().string(containsString("Open email preview")));
+    }
     @Test void explicitPostWithSessionTokenStartsOneManualRun() throws Exception {
         var session=new MockHttpSession();session.setAttribute(CampaignController.TOKEN,"valid-token");
         when(campaigns.start(25)).thenReturn("R1");
@@ -129,5 +202,10 @@ class CampaignControllerTest {
         var preview=new CampaignModels.Preview("P1","R1","C001","READY","PLCC shopping goals",
             "Explore your options.","FACTUAL_TEMPLATE",List.of("G1"),"2026-11-18","");
         return new CampaignModels.PreviewPage(null,preview,graph);
+    }
+
+    private CampaignModels.Preview runPreview(String customerId) {
+        return new CampaignModels.Preview("R1:"+customerId,"R1",customerId,"READY","Subject",
+            "Introduction","FACTUAL_TEMPLATE",List.of(),"now","");
     }
 }

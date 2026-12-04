@@ -53,6 +53,21 @@ class JsonDataParserTest {
     }
 
     @Test
+    void everyHomeLoanConsultantHasAUniqueFictionalPhoneNumber() throws Exception {
+        var consultants=mapper.readTree(new File("data/input/homeLoanConsultant.json"));
+        assertEquals(64,consultants.size());
+        var numbers=new java.util.HashSet<String>();
+        for(var consultant:consultants) {
+            String number=consultant.path("phoneNumber").asText();
+            assertTrue(number.matches("\\d{3}-555-01\\d{2}"),"Phone should use reserved fictional 555-01xx range");
+            assertTrue(numbers.add(number),"Consultant phone numbers must be unique");
+            assertTrue(consultant.path("rating").isNumber());
+            assertTrue(consultant.path("rating").asDouble()>=0&&consultant.path("rating").asDouble()<=5);
+            assertTrue(consultant.path("reviewCount").asInt()>0);
+        }
+    }
+
+    @Test
     void onlyAllowListedMerchantFieldsAreRetained() throws Exception {
         List<Merchant> merchants = parser.readMerchants(mapper.readTree(new File("data/input/merchants.json")));
         String json = mapper.writeValueAsString(merchants);

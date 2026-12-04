@@ -27,6 +27,9 @@ COMPLETED_WITH_FAILURES, FAILED and INTERRUPTED. Per-customer states distinguish
 FAILED, SKIPPED_INELIGIBLE, SKIPPED_NO_GOALS and SKIPPED_NO_OFFERS. Startup marks
 unfinished work from an earlier instance as interrupted; it does not resume or
 start a campaign automatically. Worker-level failures make a best-effort terminal FAILED transition and mark unfinished previews FAILED without overwriting completed runs. If the database is unavailable even for that transition, only non-sensitive failure metadata is logged and startup recovery handles the retained RUNNING state. Open the run page to see progress and refresh it.
+The run page initially shows up to ten previews in customer-ID order. Enter one
+or more customer numbers separated by commas to show only those customers'
+previews; matching is exact and case-insensitive.
 
 Stored preview metadata includes subject, generated introduction, source, selected
 goal IDs and timestamps. Rendered HTML and offer values are not stored in graph

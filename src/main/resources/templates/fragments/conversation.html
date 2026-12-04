@@ -26,12 +26,15 @@
 <div th:if="${(reply.showProviders or reply.source == 'MCP_GOALS') and goal.productId == 'HOME_PURCHASE'}">
 <p class="muted" th:if="${#lists.isEmpty(goal.consultants) and goal.status == 'NO_CUSTOMER_LOCATION'}">Add a customer location to find nearby home-loan consultants.</p>
 <p class="muted" th:if="${#lists.isEmpty(goal.consultants) and goal.status != 'NO_CUSTOMER_LOCATION'}">No located home-loan consultants matched this goal.</p>
-<div class="cards"><article class="merchant" th:each="consultant : ${goal.consultants}">
+<div class="cards"><article class="merchant" th:each="consultant, consultantStat : ${goal.consultants}">
 <div class="merchant-title"><h4 th:text="${consultant.name}">Consultant</h4><span class="distance" th:text="${consultant.distanceLabel()}">Distance</span></div>
-<p th:text="${consultant.bankName}">Bank</p><p th:text="|${consultant.addressLine}, ${consultant.city}, ${consultant.state} ${consultant.postalCode}|">Address</p>
+<span class="pill" th:if="${consultantStat.first}">Nearest match</span>
+<p><span class="rating-stars" role="img" style="color:#b7791f" th:aria-label="${consultant.ratingDescription()}" th:text="${consultant.ratingStars()}">★★★★★</span>
+<span th:text="|${consultant.ratingDescription()}|">4.8 out of 5 stars, 42 reviews</span></p>
+<p th:text="${consultant.bankName}">Bank</p><p th:text="|Phone: ${consultant.phoneNumber}|">Phone</p><p th:text="|${consultant.addressLine}, ${consultant.city}, ${consultant.state} ${consultant.postalCode}|">Address</p>
 </article></div></div></section>
 <p class="muted" th:if="${reply.showProviders and reply.source == 'MCP_PLCC_RESULTS'}">Up to five matching nearby providers per goal. Distances are straight-line miles from the customer’s mapped address; Google Maps directions use your chosen starting point. Offer terms and eligibility apply.</p>
-<p class="muted" th:if="${reply.showProviders and reply.source == 'MCP_HOME_LOAN_CONSULTANTS'}">Up to five nearby consultants per home-purchase goal. Distances are straight-line miles. Referrals are illustrative, not loan offers or recommendations.</p>
+<p class="muted" th:if="${reply.showProviders and reply.source == 'MCP_HOME_LOAN_CONSULTANTS'}">Consultants are ordered by straight-line distance; the nearest match is highlighted first. Ratings and review counts are illustrative demo data. Referrals are not loan offers or recommendations.</p>
 </div></article>
 <section th:fragment="contact" id="plcc-contact" class="panel pad" th:if="${contactToken != null or contactSaved == true}">
 <div th:if="${contactSaved == true}"><h2>PLCC contact request received</h2><p role="status">The customer’s consent and PLCC information request have been recorded.</p></div>

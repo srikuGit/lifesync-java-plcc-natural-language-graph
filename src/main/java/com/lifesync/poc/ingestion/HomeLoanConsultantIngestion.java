@@ -34,15 +34,19 @@ public class HomeLoanConsultantIngestion implements ApplicationRunner {
         for(JsonNode consultant:source) {
             String id=required(consultant,"id");
             if(!ids.add(id))throw new IllegalArgumentException("Duplicate home-loan consultant ID.");
+            String phoneNumber=required(consultant,"phoneNumber");
             JsonNode address=consultant.path("address");
             String addressLine=required(address,"address_line_1");
             String city=required(address,"city");
             String state=required(address,"stateCode");
             String postalCode=required(address,"postalCode");
-            rows.add(Map.of("id",id,"name",required(consultant,"name"),
-                "bankName",required(consultant,"bankName"),"addressLine",addressLine,
-                "city",city,"state",state,"postalCode",postalCode,
-                "address",String.join(", ",addressLine,city,state+" "+postalCode)));
+            double rating=rating(consultant);
+            int reviewCount=reviewCount(consultant);
+            rows.add(Map.ofEntries(Map.entry("id",id),Map.entry("name",required(consultant,"name")),
+                Map.entry("bankName",required(consultant,"bankName")),Map.entry("phoneNumber",phoneNumber),
+                Map.entry("rating",rating),Map.entry("reviewCount",reviewCount),Map.entry("addressLine",addressLine),
+                Map.entry("city",city),Map.entry("state",state),Map.entry("postalCode",postalCode),
+                Map.entry("address",String.join(", ",addressLine,city,state+" "+postalCode))));
         }
         try(var session=driver.session()) {
             session.run("CREATE CONSTRAINT home_loan_consultant_id IF NOT EXISTS "
@@ -51,7 +55,8 @@ public class HomeLoanConsultantIngestion implements ApplicationRunner {
                 tx.run("""
                     UNWIND $rows AS row
                     MERGE (h:HomeLoanConsultant {consultantId:row.id})
-                    SET h.name=row.name,h.bankName=row.bankName,h.addressLine=row.addressLine,
+                    SET h.name=row.name,h.bankName=row.bankName,h.phoneNumber=row.phoneNumber,
+                        h.rating=row.rating,h.reviewCount=row.reviewCount,h.addressLine=row.addressLine,
                         h.city=row.city,h.state=row.state,h.postalCode=row.postalCode,
                         h.address=row.address,h.latitude=null,h.longitude=null,h.geocodeStatus='PENDING'
                     """,Map.of("rows",rows)).consume();
@@ -64,5 +69,20 @@ public class HomeLoanConsultantIngestion implements ApplicationRunner {
         String value=node.path(field).asText("").strip();
         if(value.isEmpty())throw new IllegalArgumentException("Consultant record is missing "+field+".");
         return value;
+    }
+
+    private static double rating(JsonNode consultant) {
+        JsonNode node=consultant.path("rating");
+        double value=node.asDouble(Double.NaN);
+        if(!node.isNumber()||!Double.isFinite(value)||value<0||value>5)
+            throw new IllegalArgumentException("Consultant rating must be a number from 0 to 5.");
+        return value;
+    }
+
+    private static int reviewCount(JsonNode consultant) {
+        JsonNode node=consultant.path("reviewCount");
+        if(!node.isIntegralNumber()||!node.canConvertToInt()||node.asInt()<1)
+            throw new IllegalArgumentException("Consultant review count must be a positive integer.");
+        return node.asInt();
     }
 }
