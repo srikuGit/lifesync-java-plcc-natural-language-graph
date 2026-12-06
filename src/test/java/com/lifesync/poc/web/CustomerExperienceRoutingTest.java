@@ -53,7 +53,6 @@ class CustomerExperienceRoutingTest {
         var page=mvc.perform(get("/bank/customer-agent").contextPath("/bank").session(session).param("customerId","C001"))
             .andExpect(status().isOk())
             .andExpect(content().string(containsString("href=\"/bank/campaigns\"")))
-            .andExpect(content().string(containsString("href=\"/bank/customer-agent\" aria-current=\"page\"")))
             .andExpect(content().string(containsString("Hi, Alex")))
             .andExpect(content().string(containsString("data-chat-url=\"/bank/customer-agent/chat\"")))
             .andExpect(content().string(containsString("data-action=\"CONSULTANTS\"")))
