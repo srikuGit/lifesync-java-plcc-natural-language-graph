@@ -12,17 +12,22 @@
 <h2 style="font-size:18px">Nearby merchants — personalized offers first, then approximate distance</h2>
 <div th:each="item, itemStat : ${merchants}" style="border-bottom:1px solid #d7dfe9;padding:16px 0">
 <strong th:text="|${itemStat.count}. ${item.merchant.name}|">1. Example Merchant</strong>
+<div th:if="${item.rating != null and item.reviewCount != null}" style="margin:7px 0;color:#566175;font-size:13px">
+  <span role="img" th:aria-label="|${item.rating} out of 5 stars|" style="color:#b7791f;letter-spacing:1px;font-size:16px" th:text="${item.ratingStars()}">★★★★☆</span>
+  <strong style="color:#344054" th:text="${#numbers.formatDecimal(item.rating,1,1)}">4.6</strong>
+  <span th:text="|(${item.reviewCount} illustrative reviews)|">(87 illustrative reviews)</span>
+</div>
 <div th:text="|${item.merchant.addressLine}, ${item.merchant.city}, ${item.merchant.state}|">Address</div>
 <div style="font-size:13px;color:#315a7e" th:text="|Approx. ${#numbers.formatDecimal(item.merchant.distanceMiles,1,1)} miles (straight-line)|">3.0 miles</div>
 <div style="font-size:13px" th:text="${item.merchant.explanation}">Category match</div>
 <div><a th:href="${item.merchant.googleMapsUrl()}" target="_blank" rel="noopener noreferrer">View approximate merchant area in Google Maps</a></div>
-<div th:if="${!#lists.isEmpty(item.offers)}" style="margin-top:10px;background:#fff7e7;padding:10px;border-radius:6px">
-  <div style="font-size:12px;font-weight:bold">CURRENT OFFERS FROM OFFERS FLOW</div>
+<div th:if="${!#lists.isEmpty(item.offers)}" style="margin-top:10px;background:#fbf8fc;padding:12px;border:1px solid #eadfeb;border-radius:9px">
+  <div style="font-size:12px;font-weight:bold;color:#51235a">CURRENT OFFERS FROM OFFERS FLOW</div>
   <div th:each="offer : ${item.offers}" style="font-size:13px;padding-top:5px">
-    <strong th:if="${offer.audience == 'CUSTOMER'}">Personalized offer for you: </strong>
-    <strong th:text="${offer.title}">Offer title</strong>:
-    <span th:text="${offer.description}">Description</span>
-    <small th:text="|Valid until ${offer.validUntil}|">Expires</small>
+    <span th:if="${offer.audience == 'CUSTOMER'}" style="display:inline-block;margin:3px 0 6px;padding:4px 8px;border-radius:999px;background:#f1e7f5;color:#572c64;font-size:9px;font-weight:bold;letter-spacing:.6px">PERSONALIZED FOR YOU</span><br th:if="${offer.audience == 'CUSTOMER'}">
+    <strong style="color:#51235a;font-size:14px" th:text="${offer.title}">Offer title</strong><br>
+    <span style="color:#17613a;background:#e6f5ec;padding:3px 7px;border-radius:5px" th:text="${offer.description}">Description</span><br>
+    <small style="color:#5e6f81" th:text="|Valid until ${offer.validUntil}|">Expires</small>
   </div>
 </div>
 </div>
@@ -32,5 +37,5 @@
 </td></tr>
 <tr><td style="background:#f3f6fa;color:#5e6f81;padding:20px 32px;font-size:12px">
 <strong>POC PREVIEW — NOT SENT.</strong> This is a fictional demonstration, not an official Wells Fargo communication or verified PLCC offer.
-Distances use synthetic approximate coordinates; offers are fetched live from a demo REST endpoint and require eligibility and terms verification before real communications.
+Distances use synthetic approximate coordinates; shop ratings and review counts are illustrative demo data. Offers are fetched live from a demo REST endpoint and require eligibility and terms verification before real communications.
 </td></tr></table></body></html>

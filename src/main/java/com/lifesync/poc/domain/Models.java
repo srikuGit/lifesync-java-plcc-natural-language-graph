@@ -83,5 +83,14 @@ public final class Models {
                         String title, String description, String status,
                         String validFrom, String validUntil) {}
     public record OfferResponse(List<Offer> offers) {}
-    public record OfferedMerchant(MerchantMatch merchant, List<Offer> offers) {}
+    public record OfferedMerchant(MerchantMatch merchant, List<Offer> offers, Double rating, Integer reviewCount) {
+        public OfferedMerchant(MerchantMatch merchant,List<Offer> offers) {
+            this(merchant,offers,null,null);
+        }
+        public String ratingStars() {
+            if(rating==null)return "";
+            int stars=(int)Math.round(rating);
+            return "★".repeat(stars)+"☆".repeat(5-stars);
+        }
+    }
 }
