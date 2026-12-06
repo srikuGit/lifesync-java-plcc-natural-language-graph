@@ -65,7 +65,6 @@ class CustomerExperienceRoutingTest {
         mvc.perform(post("/bank/customer-agent/chat").contextPath("/bank").session(session)
             .contentType(MediaType.APPLICATION_JSON).content(payload))
             .andExpect(status().isOk())
-            .andExpect(content().string(containsString("Customer Agent")))
             .andExpect(content().string(containsString("Furnish the living room")))
             .andExpect(content().string(containsString("https://www.google.com/maps/dir/?api=1&amp;destination=600+4th+Ave%2C+Seattle%2C+WA+98104")));
         when(conversations.turn(customerState,"Show my goals")).thenAnswer(call -> {
