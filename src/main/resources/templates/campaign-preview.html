@@ -1,6 +1,6 @@
 <!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEMO bank · Email preview</title><link rel="stylesheet" href="/css/app.css"></head>
 <body><header th:replace="~{fragments/agent-nav :: navigation('email')}"></header>
-<main class="shell"><section class="hero"><div><div class="eyebrow">CUSTOMER EMAIL</div><h1>PLCC email preview</h1></div></section><a th:if="${runId != null}" th:href="@{/campaigns/{id}(id=${runId})}">Back to campaign run</a>
+<main class="shell"><section class="hero"><div><div class="eyebrow">CUSTOMER EMAIL</div><h1>Email preview</h1></div></section><a th:if="${runId != null}" th:href="@{/campaigns/{id}(id=${runId})}">Back to campaign run</a>
 <a th:if="${runId == null}" th:href="@{/experience(customerId=${customerId})} + '#customer-profile'">Back to customer profile</a>
 <p class="notice error" role="alert" th:if="${emailError}" th:text="${emailError}"></p>
 <section class="panel pad" th:if="${previewError}"><h2>Preview unavailable</h2><p role="alert" th:text="${previewError}"></p></section>
