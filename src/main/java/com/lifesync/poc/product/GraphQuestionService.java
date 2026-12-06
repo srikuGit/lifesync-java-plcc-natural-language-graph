@@ -33,7 +33,10 @@ public class GraphQuestionService {
             if(graph.goals().isEmpty()) return result(graph,"There are no loaded PLCC goals to query.","GRAPH");
             // Intent selection needs goal and field metadata, not customer identity or offer audience IDs.
             var facts=graph.goals().stream().map(g->Map.of("goalId",g.goalId(),"description",g.description(),
-                "productId",g.productId(),"categories",g.categories(),"providerCount",g.providers().size())).toList();
+                "productId",g.productId(),"categories",g.categories(),"providers",g.providers().stream().map(p->Map.of(
+                    "name",p.name(),"distanceMiles",p.distanceMiles(),"personalizedOffer",p.hasPersonalizedOffer(),
+                    "offers",p.offers().stream().map(o->Map.of("title",o.title(),"personalized",o.customerId()!=null,
+                        "discountPercent",Objects.toString(o.discountPercent(),""))).toList())).toList())).toList();
             String json=mapper.writeValueAsString(facts);
             if(json.length()>24000) return unavailable(graph,"INPUT_TOO_LARGE","The loaded graph exceeds the question model input limit.");
             String prompt="""
@@ -44,6 +47,9 @@ public class GraphQuestionService {
                 Select only relevant supplied goal IDs, all IDs if all goals are requested. Empty if none match.
                 Use filters for within X miles, APR under X, discount at least X, or having offers.
                 Use APR for lowest rate, DISCOUNT for highest discount, FEES for lowest loan fees.
+                For shop and offer results, always prioritize providers with a personalizedOffer=true before all others;
+                apply the requested distance or discount ordering within each group. Personalized offers come from
+                the customer-scoped personalized-offers feed; never infer or reveal another customer's offer.
                 Financial comparisons must select goals for a single product; otherwise keep DISTANCE.
                 Limit is a provider limit per goal (1 for nearest or best, otherwise at most 5).
                 Counting is calculated by Java after filters. You never generate Cypher or invent graph facts.
@@ -133,12 +139,14 @@ public class GraphQuestionService {
                 .filter(p->distance==null || p.distanceMiles()<=distance)
                 .filter(p->!(plan.path("offersOnly").asBoolean()||apr!=null||discount!=null)||!p.offers().isEmpty())
                 .filter(p->"DISTANCE".equals(sort)||Double.isFinite(best(p,sort)))
-                .sorted(order.thenComparingDouble(CustomerSubgraph.Provider::distanceMiles).thenComparing(CustomerSubgraph.Provider::storeId))
+                .sorted(Comparator.comparing((CustomerSubgraph.Provider p)->!p.hasPersonalizedOffer())
+                    .thenComparing(order).thenComparingDouble(CustomerSubgraph.Provider::distanceMiles)
+                    .thenComparing(CustomerSubgraph.Provider::storeId))
                 .limit(limit).toList();
             results.add(new CustomerSubgraph.Goal(g.goalId(),g.description(),g.productId(),g.productName(),g.categories(),g.status(),providers));
         }
         return result(new CustomerSubgraph(graph.customerId(),graph.displayName(),List.copyOf(results)),
-            "Results from the current MCP subset, ordered by "+sort.toLowerCase(Locale.ROOT)+". Counts cover the displayed subset (at most five nearby providers per goal), not the entire database. Offer conditions and exclusions still apply.","MCP_GRAPH_QUERY");
+            "Results from the current MCP subset, with personalized offers prioritized and then ordered by "+sort.toLowerCase(Locale.ROOT)+". Counts cover the displayed subset (at most five nearby providers per goal), not the entire database. Offer conditions and exclusions still apply.","MCP_GRAPH_QUERY");
     }
     private static double best(CustomerSubgraph.Provider p,String kind) {
         return p.offers().stream().mapToDouble(o->switch(kind) {

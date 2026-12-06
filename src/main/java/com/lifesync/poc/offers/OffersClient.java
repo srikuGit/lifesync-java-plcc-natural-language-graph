@@ -67,7 +67,9 @@ public class OffersClient {
             filtered.putIfAbsent(o.offerId(),o);
             if(filtered.size()>=30) break;
         }
-        return List.copyOf(filtered.values());
+        return filtered.values().stream()
+                .sorted(Comparator.comparing((Offer offer)->!"CUSTOMER".equals(offer.audience())))
+                .toList();
     }
 
     private static boolean isValidDate(String from,String until,LocalDate today) {

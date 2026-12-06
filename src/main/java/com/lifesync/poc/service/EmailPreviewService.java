@@ -48,7 +48,11 @@ public class EmailPreviewService {
             List<Offer> latest=offers.currentOffers(goal.customerId(),ids);
             Map<String,List<Offer>> byMerchant=latest.stream().collect(Collectors.groupingBy(Offer::merchantId));
             List<OfferedMerchant> withOffers=merchants.stream()
-                    .map(m->new OfferedMerchant(m,byMerchant.getOrDefault(m.merchantId(),List.of()))).toList();
+                    .map(m->new OfferedMerchant(m,byMerchant.getOrDefault(m.merchantId(),List.of())))
+                    .sorted(java.util.Comparator.comparing((OfferedMerchant item)->item.offers().stream()
+                            .noneMatch(o->"CUSTOMER".equals(o.audience())))
+                        .thenComparingDouble(item->item.merchant().distanceMiles())
+                        .thenComparing(item->item.merchant().merchantId())).toList();
             context.setVariable("introduction",graph.recommendationIntroduction(goalId));
             context.setVariable("merchants",withOffers);
             html=templates.process("email/recommendation-email",context);

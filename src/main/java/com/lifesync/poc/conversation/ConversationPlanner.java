@@ -45,7 +45,8 @@ public class ConversationPlanner {
             .map(g -> Map.of("goalId", g.goalId(), "status", g.status(), "providers", g.providers().stream()
                 .map(p -> Map.of("name", p.name(), "city", p.city(), "state", p.state(),
                     "distanceMiles", p.distanceMiles(), "offers", p.offers().stream()
-                        .map(o -> Map.of("title", o.title(), "discountPercent", Objects.toString(o.discountPercent(), ""),
+                        .map(o -> Map.of("title", o.title(), "personalized", o.customerId() != null,
+                            "discountPercent", Objects.toString(o.discountPercent(), ""),
                             "terms", Objects.toString(o.terms(), ""), "validFrom", Objects.toString(o.validFrom(), ""),
                             "validUntil", Objects.toString(o.validUntil(), ""))).toList())).toList()))
             .toList() : List.of();
@@ -87,6 +88,9 @@ public class ConversationPlanner {
             Use reusePrevious=true only for refinements such as "only within five miles".
             Include explicit distance, discount, or shop-count filters. Omit unchanged filters.
             Use sort=DISCOUNT for highest discounts and DISTANCE for nearest shops.
+            For merchant and offer results, prioritize providers with a personalized offer before general offers,
+            then apply the requested distance or discount order within each group. The merchant lookup returns
+            current offers from the customer-scoped offer feeds; do not invent or expose another customer's offer.
             Use EXPLAIN only for a request asking why a prior result appeared. For EXPLAIN, give a brief factual third-person explanation without numbers or promises.
             HELP handles greetings, unsupported requests, other customers, and Cypher requests.
             Example actions: "show all my goals" -> GOALS; "shops near me less than 5 miles" -> MERCHANTS; "show available discounts" -> OFFERS.

@@ -129,8 +129,9 @@ public class CustomerSubgraphService {
                     }
                     var nearest=Comparator.comparingDouble(CustomerSubgraph.Provider::distanceMiles)
                         .thenComparing(CustomerSubgraph.Provider::storeId);
-                    var order=sortByDiscount ? Comparator.comparingDouble(CustomerSubgraphService::highestDiscount)
-                        .reversed().thenComparing(nearest) : nearest;
+                    var order=Comparator.comparing((CustomerSubgraph.Provider p)->!p.hasPersonalizedOffer())
+                        .thenComparing(sortByDiscount ? Comparator.comparingDouble(CustomerSubgraphService::highestDiscount)
+                            .reversed().thenComparing(nearest) : nearest);
                     providers=unique.values().stream().sorted(order).limit(limit).toList();
                     status=providers.isEmpty()?"NO_MATCHING_PROVIDERS":"MATCHED";
                 }

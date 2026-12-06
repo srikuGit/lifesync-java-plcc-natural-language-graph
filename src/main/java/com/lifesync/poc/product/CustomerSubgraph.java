@@ -39,6 +39,10 @@ public record CustomerSubgraph(String customerId, String displayName, List<Goal>
             if (distanceMiles < 0.1) return "<0.1 mi";
             return String.format(java.util.Locale.ROOT,"%.1f mi",distanceMiles);
         }
+
+        public boolean hasPersonalizedOffer() {
+            return offers.stream().anyMatch(offer -> offer.customerId() != null);
+        }
     }
     public record Consultant(String id, String name, String bankName, String phoneNumber, double rating,
                              int reviewCount, String addressLine, String city, String state, String postalCode,

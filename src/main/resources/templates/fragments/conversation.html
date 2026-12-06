@@ -18,8 +18,9 @@
 <p class="muted" th:if="${#lists.isEmpty(goal.providers) and goal.status != 'PLCC_ACCOUNT_RESTRICTED'}">No located merchants match these filters.</p>
 <div class="cards"><article class="merchant" th:each="provider : ${goal.providers}">
 <div class="merchant-title"><h4 th:text="${provider.name}">Merchant</h4><span class="distance" th:text="${provider.distanceLabel()}">Distance</span></div>
+<span class="pill" th:if="${provider.hasPersonalizedOffer()}">Personalized offer available · prioritized</span>
 <p th:text="|${provider.city}, ${provider.state}|"></p><p th:if="${provider.directionsUrl() != null}"><a th:href="${provider.directionsUrl()}" target="_blank" rel="noopener noreferrer">Google Maps directions to demo location</a></p><p th:if="${#lists.isEmpty(provider.offers)}">No current offers available.</p>
-<div class="reason" th:each="offer : ${provider.offers}"><strong th:text="${offer.title}">Offer</strong>
+<div class="reason" th:each="offer : ${provider.offers}"><strong th:if="${offer.customerId != null}">Personalized for you: </strong><strong th:text="${offer.title}">Offer</strong>
 <p th:if="${offer.discountPercent != null}" th:text="|${offer.discountPercent}% illustrative discount|"></p>
 <p th:text="${offer.terms}"></p><small th:text="|Valid ${offer.validFrom} through ${offer.validUntil}|"></small></div>
 </article></div></div>

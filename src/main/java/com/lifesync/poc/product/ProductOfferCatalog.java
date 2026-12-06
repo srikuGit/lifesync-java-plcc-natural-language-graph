@@ -14,11 +14,13 @@ public class ProductOfferCatalog {
                         String title, String terms, String status, LocalDate validFrom, LocalDate validUntil,
                         Double discountPercent, Double apr, Double fees, Integer termMonths) {}
     private final Path path;
+    private final Path personalizedPath;
     private final ObjectMapper mapper;
     public ProductOfferCatalog(ObjectMapper mapper,
             @Value("${lifesync.input-dir:./data/input}") String inputDir) {
         this.mapper = mapper;
         this.path = Path.of(inputDir, "product-offers.json");
+        this.personalizedPath = Path.of(inputDir, "personalized-offers.json");
     }
     public List<Offer> current(String product, String merchant, String customer) {
         return eligible(snapshot(),product,merchant,customer,LocalDate.now());
@@ -26,7 +28,9 @@ public class ProductOfferCatalog {
     /** One immutable feed snapshot per graph retrieval, rather than one disk read per provider. */
     public List<Offer> snapshot() {
         try {
-            List<Offer> all = Arrays.asList(mapper.readValue(path.toFile(), Offer[].class));
+            List<Offer> all = new ArrayList<>(Arrays.asList(mapper.readValue(path.toFile(), Offer[].class)));
+            if (java.nio.file.Files.exists(personalizedPath))
+                all.addAll(Arrays.asList(mapper.readValue(personalizedPath.toFile(), Offer[].class)));
             return List.copyOf(all);
         } catch (Exception ex) {
             // An unavailable offer feed must never produce invented terms.
@@ -35,9 +39,10 @@ public class ProductOfferCatalog {
     }
     public static List<Offer> eligible(List<Offer> all, String product, String merchant,
                                        String customer, LocalDate today) {
-        Comparator<Offer> order = "PLCC".equals(product)
-                ? Comparator.comparingDouble(o -> -o.discountPercent())
-                : Comparator.comparingDouble((Offer o) -> o.apr()).thenComparingDouble(o -> o.fees());
+        Comparator<Offer> order = Comparator.comparing((Offer o) -> o.customerId() == null)
+                .thenComparing("PLCC".equals(product)
+                    ? Comparator.comparingDouble((Offer o) -> -o.discountPercent())
+                    : Comparator.comparingDouble((Offer o) -> o.apr()).thenComparingDouble(o -> o.fees()));
         return all.stream().filter(Objects::nonNull)
                 .filter(o -> product.equals(o.productId()) && merchant.equals(o.merchantId()))
                 .filter(o -> o.customerId() == null || customer.equals(o.customerId()))

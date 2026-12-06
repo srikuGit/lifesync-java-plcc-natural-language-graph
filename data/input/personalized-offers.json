@@ -1,0 +1,17 @@
+[
+  {
+    "offerId": "PO-PERSONAL-001",
+    "productId": "PLCC",
+    "merchantId": "PM-1-1",
+    "customerId": "C001",
+    "title": "Preferred customer discount",
+    "terms": "Selected synthetic home office goods only; exclusions apply.",
+    "status": "ACTIVE",
+    "validFrom": "2026-01-01",
+    "validUntil": "2030-12-31",
+    "discountPercent": 20,
+    "apr": null,
+    "fees": null,
+    "termMonths": null
+  }
+]
