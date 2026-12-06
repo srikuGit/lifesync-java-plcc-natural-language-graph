@@ -31,3 +31,4 @@ tr[hidden]{display:none}
 .profile-email-link{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 .nav nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
+.offer-card{border-top:1px solid var(--border);margin-top:12px;padding:12px;border-radius:9px;background:#fbf8fc}.offer-title{display:block;color:#51235a;font-size:14px;font-weight:750}.offer-personalized{display:inline-block;margin:0 0 7px;padding:4px 8px;border-radius:999px;background:#f1e7f5;color:#572c64;font-size:9px;font-weight:850;letter-spacing:.7px}.offer-discount{display:inline-block;margin:8px 0 2px;padding:5px 10px;border-radius:7px;background:#e6f5ec;color:#17613a;font-weight:800}.shop-rating{display:flex;align-items:center;gap:7px;margin:8px 0;color:#566175;font-size:12px}.rating-stars{color:#b7791f;letter-spacing:1px;font-size:16px}

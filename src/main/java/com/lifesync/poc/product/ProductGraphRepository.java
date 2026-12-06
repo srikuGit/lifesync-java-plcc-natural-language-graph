@@ -67,13 +67,16 @@ public class ProductGraphRepository {
                 RETURN DISTINCT m.merchantId AS id,s.storeId AS store,m.name AS name,
                     cat.categoryId AS category,m.description AS description,
                     s.city AS city,s.state AS state,coalesce(s.matchedAddress,s.addressLine) AS address,
+                    m.rating AS rating,m.reviewCount AS reviewCount,
                     s.latitude AS lat,s.longitude AS lon
                 ORDER BY id,store,category
                 """, Map.of("customer",customerId,"goal",goalId,"product",productId))
                 .list(r -> new GraphRepository.Candidate(r.get("id").asString(),r.get("store").asString(),
                     r.get("name").asString(),r.get("category").asString(),r.get("description").asString(""),
                     r.get("city").asString(""),r.get("state").asString(""),r.get("address").asString(""),
-                    r.get("lat").asDouble(),r.get("lon").asDouble())));
+                    r.get("lat").asDouble(),r.get("lon").asDouble(),
+                    r.get("rating").isNull()?null:r.get("rating").asDouble(),
+                    r.get("reviewCount").isNull()?null:r.get("reviewCount").asInt())));
         }
     }
     public List<ConsultantFact> homeLoanConsultants() {

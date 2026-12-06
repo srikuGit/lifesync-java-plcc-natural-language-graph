@@ -125,7 +125,7 @@ public class CustomerSubgraphService {
                         var eligible=ProductOfferCatalog.eligible(offerSnapshot,"PLCC",m.merchantId(),customer.customerId(),LocalDate.now())
                             .stream().filter(o->minDiscountPercent==null||o.discountPercent()!=null&&o.discountPercent()>=minDiscountPercent).toList();
                         if(minDiscountPercent!=null&&eligible.isEmpty())continue;
-                        unique.putIfAbsent(m.storeId(),new CustomerSubgraph.Provider(m.merchantId(),m.storeId(),m.name(),m.city(),m.state(),miles,eligible,m.addressLine()));
+                        unique.putIfAbsent(m.storeId(),new CustomerSubgraph.Provider(m.merchantId(),m.storeId(),m.name(),m.city(),m.state(),miles,eligible,m.addressLine(),m.rating(),m.reviewCount()));
                     }
                     var nearest=Comparator.comparingDouble(CustomerSubgraph.Provider::distanceMiles)
                         .thenComparing(CustomerSubgraph.Provider::storeId);

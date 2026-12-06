@@ -135,7 +135,8 @@ public class GraphQuestionService {
             };
             var providers=g.providers().stream().map(p->new CustomerSubgraph.Provider(p.merchantId(),p.storeId(),p.name(),p.city(),p.state(),p.distanceMiles(),
                     p.offers().stream().filter(o->apr==null || o.apr()!=null&&o.apr()<=apr)
-                        .filter(o->discount==null || o.discountPercent()!=null&&o.discountPercent()>=discount).toList(),p.storeAddress()))
+                        .filter(o->discount==null || o.discountPercent()!=null&&o.discountPercent()>=discount).toList(),
+                    p.storeAddress(),p.rating(),p.reviewCount()))
                 .filter(p->distance==null || p.distanceMiles()<=distance)
                 .filter(p->!(plan.path("offersOnly").asBoolean()||apr!=null||discount!=null)||!p.offers().isEmpty())
                 .filter(p->"DISTANCE".equals(sort)||Double.isFinite(best(p,sort)))

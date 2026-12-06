@@ -86,7 +86,8 @@ public class ProductDemoIngestion implements ApplicationRunner {
                     MATCH (p:Product {productId:row.productId})-[:SUPPORTS_CATEGORY]->(cat:Category {categoryId:row.category})
                     MERGE (m:Merchant {merchantId:row.merchantId})
                     SET m.ecn=row.ecn,m.name=row.name,m.description=row.description,m.active=row.active,
-                        m.category=row.category,m.categories=[row.category]
+                        m.category=row.category,m.categories=[row.category],
+                        m.rating=row.rating,m.reviewCount=row.reviewCount
                     MERGE (s:Store {storeId:row.storeId})
                     SET s.city=row.city,s.state=row.state,s.postalCode=row.postalCode,
                         s.addressLine=row.address

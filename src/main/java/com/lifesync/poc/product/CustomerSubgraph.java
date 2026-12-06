@@ -18,10 +18,16 @@ public record CustomerSubgraph(String customerId, String displayName, List<Goal>
         }
     }
     public record Provider(String merchantId, String storeId, String name, String city, String state,
-                           double distanceMiles, List<ProductOfferCatalog.Offer> offers, String storeAddress) {
+                           double distanceMiles, List<ProductOfferCatalog.Offer> offers, String storeAddress,
+                           Double rating, Integer reviewCount) {
         public Provider(String merchantId, String storeId, String name, String city, String state,
                         double distanceMiles, List<ProductOfferCatalog.Offer> offers) {
-            this(merchantId, storeId, name, city, state, distanceMiles, offers, null);
+            this(merchantId, storeId, name, city, state, distanceMiles, offers, null, null, null);
+        }
+
+        public Provider(String merchantId, String storeId, String name, String city, String state,
+                        double distanceMiles, List<ProductOfferCatalog.Offer> offers, String storeAddress) {
+            this(merchantId, storeId, name, city, state, distanceMiles, offers, storeAddress, null, null);
         }
 
         public String directionsUrl() {
@@ -42,6 +48,17 @@ public record CustomerSubgraph(String customerId, String displayName, List<Goal>
 
         public boolean hasPersonalizedOffer() {
             return offers.stream().anyMatch(offer -> offer.customerId() != null);
+        }
+
+        public String ratingStars() {
+            if (rating == null) return "";
+            int stars=(int)Math.round(rating);
+            return "★".repeat(stars)+"☆".repeat(5-stars);
+        }
+
+        public String ratingDescription() {
+            return rating == null || reviewCount == null ? "" : String.format(java.util.Locale.ROOT,
+                "%.1f out of 5 stars, %d illustrative reviews",rating,reviewCount);
         }
     }
     public record Consultant(String id, String name, String bankName, String phoneNumber, double rating,

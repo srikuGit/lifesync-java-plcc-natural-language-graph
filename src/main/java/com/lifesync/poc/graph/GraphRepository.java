@@ -292,7 +292,13 @@ public class GraphRepository {
 
     public record Candidate(String merchantId, String storeId, String name, String category,
                             String description, String city, String state, String addressLine,
-                            Double latitude, Double longitude) {}
+                            Double latitude, Double longitude, Double rating, Integer reviewCount) {
+        public Candidate(String merchantId, String storeId, String name, String category,
+                         String description, String city, String state, String addressLine,
+                         Double latitude, Double longitude) {
+            this(merchantId,storeId,name,category,description,city,state,addressLine,latitude,longitude,null,null);
+        }
+    }
 
     public List<Candidate> candidateMerchants(String goalId) {
         try (Session session = driver.session()) {
