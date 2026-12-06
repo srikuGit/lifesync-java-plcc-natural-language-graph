@@ -1,0 +1,262 @@
+﻿[
+    {
+        "merchantId":  "M001",
+        "rating":  4.1,
+        "reviewCount":  41
+    },
+    {
+        "merchantId":  "M002",
+        "rating":  4.2,
+        "reviewCount":  58
+    },
+    {
+        "merchantId":  "M003",
+        "rating":  4.3,
+        "reviewCount":  75
+    },
+    {
+        "merchantId":  "M004",
+        "rating":  4.4,
+        "reviewCount":  92
+    },
+    {
+        "merchantId":  "M005",
+        "rating":  4.5,
+        "reviewCount":  109
+    },
+    {
+        "merchantId":  "M006",
+        "rating":  4.6,
+        "reviewCount":  126
+    },
+    {
+        "merchantId":  "M007",
+        "rating":  4.7,
+        "reviewCount":  143
+    },
+    {
+        "merchantId":  "M008",
+        "rating":  4.8,
+        "reviewCount":  160
+    },
+    {
+        "merchantId":  "M009",
+        "rating":  4.9,
+        "reviewCount":  177
+    },
+    {
+        "merchantId":  "M010",
+        "rating":  4.1,
+        "reviewCount":  194
+    },
+    {
+        "merchantId":  "M011",
+        "rating":  4.2,
+        "reviewCount":  38
+    },
+    {
+        "merchantId":  "M012",
+        "rating":  4.3,
+        "reviewCount":  55
+    },
+    {
+        "merchantId":  "M013",
+        "rating":  4.4,
+        "reviewCount":  72
+    },
+    {
+        "merchantId":  "M014",
+        "rating":  4.5,
+        "reviewCount":  89
+    },
+    {
+        "merchantId":  "M015",
+        "rating":  4.6,
+        "reviewCount":  106
+    },
+    {
+        "merchantId":  "M016",
+        "rating":  4.7,
+        "reviewCount":  123
+    },
+    {
+        "merchantId":  "M017",
+        "rating":  4.8,
+        "reviewCount":  140
+    },
+    {
+        "merchantId":  "M018",
+        "rating":  4.9,
+        "reviewCount":  157
+    },
+    {
+        "merchantId":  "M019",
+        "rating":  4.1,
+        "reviewCount":  174
+    },
+    {
+        "merchantId":  "M020",
+        "rating":  4.2,
+        "reviewCount":  191
+    },
+    {
+        "merchantId":  "M021",
+        "rating":  4.3,
+        "reviewCount":  35
+    },
+    {
+        "merchantId":  "M022",
+        "rating":  4.4,
+        "reviewCount":  52
+    },
+    {
+        "merchantId":  "M023",
+        "rating":  4.5,
+        "reviewCount":  69
+    },
+    {
+        "merchantId":  "M024",
+        "rating":  4.6,
+        "reviewCount":  86
+    },
+    {
+        "merchantId":  "M025",
+        "rating":  4.7,
+        "reviewCount":  103
+    },
+    {
+        "merchantId":  "M026",
+        "rating":  4.8,
+        "reviewCount":  120
+    },
+    {
+        "merchantId":  "M027",
+        "rating":  4.9,
+        "reviewCount":  137
+    },
+    {
+        "merchantId":  "M028",
+        "rating":  4.1,
+        "reviewCount":  154
+    },
+    {
+        "merchantId":  "M029",
+        "rating":  4.2,
+        "reviewCount":  171
+    },
+    {
+        "merchantId":  "M030",
+        "rating":  4.3,
+        "reviewCount":  188
+    },
+    {
+        "merchantId":  "M031",
+        "rating":  4.4,
+        "reviewCount":  32
+    },
+    {
+        "merchantId":  "M032",
+        "rating":  4.5,
+        "reviewCount":  49
+    },
+    {
+        "merchantId":  "M033",
+        "rating":  4.6,
+        "reviewCount":  66
+    },
+    {
+        "merchantId":  "M034",
+        "rating":  4.7,
+        "reviewCount":  83
+    },
+    {
+        "merchantId":  "M035",
+        "rating":  4.8,
+        "reviewCount":  100
+    },
+    {
+        "merchantId":  "M036",
+        "rating":  4.9,
+        "reviewCount":  117
+    },
+    {
+        "merchantId":  "M037",
+        "rating":  4.1,
+        "reviewCount":  134
+    },
+    {
+        "merchantId":  "M038",
+        "rating":  4.2,
+        "reviewCount":  151
+    },
+    {
+        "merchantId":  "M039",
+        "rating":  4.3,
+        "reviewCount":  168
+    },
+    {
+        "merchantId":  "M040",
+        "rating":  4.4,
+        "reviewCount":  185
+    },
+    {
+        "merchantId":  "M041",
+        "rating":  4.5,
+        "reviewCount":  29
+    },
+    {
+        "merchantId":  "M042",
+        "rating":  4.6,
+        "reviewCount":  46
+    },
+    {
+        "merchantId":  "M043",
+        "rating":  4.7,
+        "reviewCount":  63
+    },
+    {
+        "merchantId":  "M044",
+        "rating":  4.8,
+        "reviewCount":  80
+    },
+    {
+        "merchantId":  "M045",
+        "rating":  4.9,
+        "reviewCount":  97
+    },
+    {
+        "merchantId":  "M046",
+        "rating":  4.1,
+        "reviewCount":  114
+    },
+    {
+        "merchantId":  "M047",
+        "rating":  4.2,
+        "reviewCount":  131
+    },
+    {
+        "merchantId":  "M048",
+        "rating":  4.3,
+        "reviewCount":  148
+    },
+    {
+        "merchantId":  "M049",
+        "rating":  4.4,
+        "reviewCount":  165
+    },
+    {
+        "merchantId":  "M050",
+        "rating":  4.5,
+        "reviewCount":  182
+    },
+    {
+        "merchantId":  "M051",
+        "rating":  4.6,
+        "reviewCount":  26
+    },
+    {
+        "merchantId":  "M052",
+        "rating":  4.7,
+        "reviewCount":  43
+    }
+]
